@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M3 Saburtalo Guide</title>
+<style>
+/* VOICE everyday: a warm, practical house booklet for guests
+   IDEA the printed welcome booklet you find on the table of a Tbilisi apartment
+   PICTURE an illustrated Old-Tbilisi evening skyline with carved balconies and one lit window — "your home"
+   COLOUR balcony blue #1d5c86 band, white pages, terracotta #d4572a accent, sand #f3e7d7 support
+   TYPE Rubik 600 display + Noto Sans / Noto Sans Georgian text
+   LAYOUT skyline band ~30% with title in its sky; sticky language + section row; one calm reading column of sections */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a22);--ink:light-dark(#14212b,#e8eef2);--soft:light-dark(#566673,#a9b6bf);--blue:light-dark(#1d5c86,#7fb6dc);--deep:light-dark(#123f5e,#0b2638);--terra:light-dark(#d4572a,#f08a5d);--sand:light-dark(#f3e7d7,#1c2a33);--line:light-dark(#e3e8ec,#24343f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans","Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rubik,"Noto Sans Georgian",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+b,strong{font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(230px,38vw,360px)}
+.hero .t{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:clamp(18px,4vw,40px)}
+.hero h1{font-size:clamp(32px,6vw,52px);color:#fff;max-width:14ch}
+.hero p{margin:.5em 0 0;font-size:16px;max-width:36ch;color:#d9e8f2}
+.win{animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.72}}
+</style>
+<header class="hero">
+  <div class="t"><h1 id="h-title">Your home in Tbilisi</h1><p id="h-sub">Everything you need during your stay, in your pocket.</p></div>
+  <svg viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123f5e"/><stop offset="1" stop-color="#2f7aa8"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5d7c"/><stop offset="1" stop-color="#1d4a66"/></linearGradient>
+      <g id="house"><rect x="0" y="0" width="70" height="110" fill="#f3e7d7"/><rect x="0" y="0" width="70" height="110" fill="#000" opacity=".06"/><polygon points="-6,0 35,-26 76,0" fill="#c8532a"/><polygon points="35,-26 76,0 35,0" fill="#a8441f"/><rect x="-4" y="44" width="78" height="30" fill="#8a5a3c"/><g fill="#6e452c"><rect x="0" y="48" width="4" height="22"/><rect x="12" y="48" width="4" height="22"/><rect x="24" y="48" width="4" height="22"/><rect x="36" y="48" width="4" height="22"/><rect x="48" y="48" width="4" height="22"/><rect x="60" y="48" width="4" height="22"/></g><rect x="-4" y="44" width="78" height="5" fill="#b07a55"/><rect x="12" y="10" width="16" height="24" rx="8" fill="#1d5c86"/><rect x="42" y="10" width="16" height="24" rx="8" fill="#1d5c86"/><rect x="26" y="80" width="18" height="30" fill="#5b3a26"/></g>
+    </defs>
+    <rect width="1200" height="360" fill="url(#sky)"/>
+    <circle cx="960" cy="90" r="34" fill="#f6d7a7" opacity=".9"/>
+    <path d="M0 230 Q150 150 310 190 T620 170 T900 150 T1200 180 V360 H0Z" fill="url(#hill)" opacity=".75"/>
+    <g fill="#183f57"><rect x="780" y="112" width="18" height="48"/><rect x="800" y="98" width="26" height="62"/><rect x="828" y="118" width="54" height="42"/><polygon points="800,98 813,84 826,98"/><rect x="884" y="106" width="16" height="54"/></g>
+    <path d="M520 60 L1180 210" stroke="#cfe3f0" stroke-width="1.5" opacity=".5"/>
+    <g transform="translate(860 162)"><rect x="-10" y="0" width="20" height="14" rx="3" fill="#d4572a"/><line x1="0" y1="0" x2="0" y2="-6" stroke="#cfe3f0" stroke-width="1.5"/></g>
+    <path d="M0 290 Q300 240 600 270 T1200 255 V360 H0Z" fill="#163a52"/>
+    <use href="#house" transform="translate(110 236) scale(.9)"/>
+    <use href="#house" transform="translate(220 222)"/>
+    <use href="#house" transform="translate(340 240) scale(.85)"/>
+    <use href="#house" transform="translate(690 230) scale(.95)"/>
+    <use href="#house" transform="translate(810 244) scale(.8)"/>
+    <use href="#house" transform="translate(930 228)"/>
+    <use href="#house" transform="translate(1050 240) scale(.88)"/>
+    <g transform="translate(470 196)">
+      <rect x="0" y="0" width="120" height="170" fill="#ffffff"/><rect x="60" y="0" width="60" height="170" fill="#000" opacity=".07"/>
+      <polygon points="-8,0 60,-34 128,0" fill="#d4572a"/><polygon points="60,-34 128,0 60,0" fill="#b4461f"/>
+      <rect class="win" x="18" y="22" width="34" height="44" rx="17" fill="#ffd27a"/><rect x="68" y="22" width="34" height="44" rx="17" fill="#ffd27a" opacity=".55"/>
+      <rect x="-6" y="80" width="132" height="36" fill="#8a5a3c"/><rect x="-6" y="80" width="132" height="6" fill="#c08c62"/>
+      <g fill="#6e452c"><rect x="4" y="88" width="5" height="26"/><rect x="22" y="88" width="5" height="26"/><rect x="40" y="88" width="5" height="26"/><rect x="58" y="88" width="5" height="26"/><rect x="76" y="88" width="5" height="26"/><rect x="94" y="88" width="5" height="26"/><rect x="112" y="88" width="5" height="26"/></g>
+      <rect x="48" y="126" width="26" height="44" fill="#5b3a26"/>
+    </g>
+    <rect y="340" width="1200" height="20" fill="#0f2f44"/>
+  </svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px)}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px/1 Rubik,sans-serif;border:0;background:none;color:var(--ink);padding:0 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lang button:focus-visible,.nav a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-size:14px;color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:999px;background:var(--sand);white-space:nowrap}
+</style>
+<div class="bar"><div class="in">
+  <div class="lang" role="group" aria-label="Language">
+    <button id="l-en" data-l="en" aria-pressed="true">EN</button><button id="l-ru" data-l="ru" aria-pressed="false">RU</button><button id="l-ka" data-l="ka" aria-pressed="false">KA</button>
+  </div>
+  <nav class="nav" id="nav"></nav>
+</div></div>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+.sec{padding:26px 0 8px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h2{font-size:clamp(24px,4vw,30px);color:var(--blue);display:flex;align-items:center;gap:12px}
+.sec h2 .k{flex:none;width:12px;height:12px;border-radius:3px;background:var(--terra);transform:rotate(45deg)}
+.sec h3{font:600 17px/1.3 Rubik,"Noto Sans Georgian",sans-serif;margin:18px 0 4px}
+.sec p{margin:.6em 0}
+.sec ul,.sec ol{margin:.5em 0;padding-left:1.25em}
+.sec li{margin:.35em 0}
+.callout{background:var(--sand);border-radius:14px;padding:14px 16px;margin:14px 0}
+.big{font:700 clamp(40px,9vw,56px)/1 Rubik,sans-serif;color:var(--terra);white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:16px 0 6px}
+.rules div{background:var(--sand);border-radius:14px;padding:12px 14px}
+.rules b{display:block;font-family:Rubik,"Noto Sans Georgian",sans-serif;font-size:17px}
+.rules span{font-size:14px;color:var(--soft)}
+.cmd{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:4px 18px}
+.cmd li{white-space:normal}
+.note{font-size:14px;color:var(--soft)}
+footer{background:var(--deep);color:#d9e8f2;text-align:center;padding:26px 16px;font-size:14px}
+</style>
+<main id="main"></main>
+<footer id="foot">M3 Saburtalo · Tbilisi</footer>
+
+<script>
+{
+const T={
+en:{title:"Your home in Tbilisi",sub:"Everything you need during your stay, in your pocket.",foot:"M3 Saburtalo · Tbilisi · Questions? Message me on Airbnb.",
+nav:{out:"Check-out",door:"Door",del:"Deliveries",sos:"Emergency",heat:"Heating & A/C",light:"Lights",kit:"Kitchen",fun:"Music & TV",lin:"Linen",rules:"House rules"},
+sec:{
+out:`<p>Check-out time</p><div class="big">12:00</div><h3>Before you leave</h3><ul><li>Please leave the <b>bedroom window</b> and the <b>balcony door</b> slightly open in <b>tilt / ventilation position</b> (top part open only) — lift the door handle <b>up</b>.</li><li>Turn off the lights and the A/C.</li><li>Leave the keys <b>and the entrance key cards</b> on the table — please don't take them with you <b>(a lost card costs $20)</b>.</li></ul><div class="callout">If a <b>late check-out</b> would be helpful for you, please feel free to reach out and let me know the time you have in mind — I'll do my best to accommodate you.</div>`,
+door:`<ul><li>Each time you enter or leave the apartment, please lift the door handle <b>UP</b> — this makes the smart lock engage and lock the door completely.</li><li>For safety, please <b>do not share access codes</b> outside your travel group.</li></ul>`,
+del:`<p>You can open the <b>second entrance door</b> for couriers remotely:</p><ol><li>Ask the courier to dial <b>63</b> on the intercom at <b>entrance 2</b>.</li><li>The intercom in the <b>hallway of the apartment</b> will ring — just answer it.</li><li>Press the <b>blue button</b> to unlock the door.</li></ol>`,
+sos:`<div class="big">112</div><p>Police, fire, ambulance — works from any phone, free, English spoken.</p><p><b>First aid kit:</b> in the cabinet under the TV.</p>`,
+heat:`<h3>Heating</h3><p>Heating is <b>automatic</b> — set the temperature you like on the hallway tablet.</p><ul><li>The temperature is measured by the <b>sensor in the living room</b>. The boiler turns on when it is a little below your setting and off when it is a little above it.</li><li>Changes take <b>15–30 minutes</b> to feel — setting it to maximum won't heat faster.</li><li>Comfortable: <b>21–23 °C</b>.</li></ul><h3>Air conditioner</h3><ul><li>Use the <b>remote</b> or the tablet: <i>Cool</i> in summer, <i>Heat</i> or <i>Dry</i> if needed.</li><li>Comfortable: around <b>20–22 °C</b> — setting it lower won't cool the room faster.</li><li>Please keep windows and the balcony door <b>closed</b> while the A/C is running, and turn it off when you leave.</li></ul>`,
+light:`<ul><li>Wall switches work as usual.</li><li>On the hallway tablet each room has <b>Warm / Neutral / Cool / Night</b> and colour buttons.</li><li>The bathroom light turns on and off <b>automatically</b> when you enter and leave.</li></ul><p class="note">The tablet is in testing mode and may respond with a slight delay — the wall switches always work. If an automation doesn't suit you (bathroom fan, kitchen strip, under-bed light, climate), disable it on the tablet or message me.</p>`,
+kit:`<ul><li>Please always turn on the <b>cooker hood</b> while cooking — an extra duct booster fan switches on automatically.</li><li>Please avoid ingredients that leave <b>heavy, long-lasting aromas</b>. If professional deep cleaning is needed after check-out, an additional cleaning fee applies.</li></ul>`,
+fun:`<h3>Google Nest speakers (bathroom &amp; living room)</h3><p>Control Spotify with your voice:</p><ul class="cmd"><li>“Hey Google, play music”</li><li>“Hey Google, play some relaxing music”</li><li>“Hey Google, play [song / artist / playlist]”</li><li>“Hey Google, pause / resume / stop”</li><li>“Hey Google, next / shuffle”</li><li>“Hey Google, volume 3” (1–10)</li></ul><h3>Xbox &amp; TV</h3><p>Unplug one of the HDMI cables at the back of the TV (local TV channels or the Android box for Netflix) and plug in the Xbox HDMI cable instead.</p>`,
+lin:`<p>For stays of 10 days or longer we provide <b>two fresh sets of bed linen and two towels per guest</b>, or <b>three sets</b> for stays of 3 weeks or longer. Intermediate cleaning isn't included — if anything needs maintenance or replacement, just message me.</p>`,
+rules:`<div class="rules"><div><b>Up to 2 guests</b><span>overnight</span></div><div><b>Quiet hours</b><span>23:00 – 09:00</span></div><div><b>No smoking</b><span>incl. vaping</span></div><div><b>No pets</b><span>&nbsp;</span></div><div><b>No events</b><span>or parties</span></div><div><b>No commercial</b><span>photo or filming</span></div></div><ul><li>Please keep music and TV at a respectful residential level and take care in the common areas (entrance, elevator, parking).</li><li>Strictly <b>fresh-air only</b> — if evidence of smoking is found, an extra deep-cleaning fee applies.</li><li>Self-check-in instructions arrive via Airbnb messages; third-party check-ins are not permitted.</li><li>Entrance key cards: lost or unreturned — <b>$20 per card</b>.</li><li>Please <b>do not unplug, move or alter</b> routers, hubs or sensors.</li><li>All communication and payments stay on <b>Airbnb</b>. Significant violations may lead to additional charges or cancellation, as allowed by Airbnb.</li></ul>`}},
+ru:{title:"Ваш дом в Тбилиси",sub:"Всё, что нужно во время проживания, — у вас в телефоне.",foot:"M3 Saburtalo · Тбилиси · Вопросы? Напишите мне в Airbnb.",
+nav:{out:"Выезд",door:"Дверь",del:"Доставка",sos:"Экстренно",heat:"Тепло и кондиционер",light:"Свет",kit:"Кухня",fun:"Музыка и ТВ",lin:"Бельё",rules:"Правила"},
+sec:{
+out:`<p>Время выезда</p><div class="big">12:00</div><h3>Перед отъездом</h3><ul><li>Пожалуйста, оставьте <b>окно в спальне</b> и <b>балконную дверь</b> приоткрытыми в режиме <b>проветривания</b> (открыта только верхняя часть) — поверните ручку <b>вверх</b>.</li><li>Выключите свет и кондиционер.</li><li>Оставьте ключи <b>и карточки от подъезда</b> на столе — пожалуйста, не забирайте их с собой <b>(утерянная карточка — $20)</b>.</li></ul><div class="callout">Если вам удобен <b>поздний выезд</b>, напишите мне, во сколько вы хотели бы выехать — я постараюсь всё устроить.</div>`,
+door:`<ul><li>Каждый раз, когда входите или выходите, поднимайте дверную ручку <b>ВВЕРХ</b> — так умный замок сработает и полностью закроет дверь.</li><li>В целях безопасности <b>не передавайте коды доступа</b> никому за пределами вашей группы.</li></ul>`,
+del:`<p>Дверь <b>второго подъезда</b> можно открыть курьеру удалённо:</p><ol><li>Попросите курьера набрать <b>63</b> на домофоне у <b>подъезда 2</b>.</li><li>Зазвонит домофон в <b>прихожей квартиры</b> — просто ответьте.</li><li>Нажмите <b>синюю кнопку</b>, чтобы открыть дверь.</li></ol>`,
+sos:`<div class="big">112</div><p>Полиция, пожарные, скорая — с любого телефона, бесплатно, говорят по-английски.</p><p><b>Аптечка:</b> в тумбе под телевизором.</p>`,
+heat:`<h3>Отопление</h3><p>Отопление работает <b>автоматически</b> — выставьте удобную температуру на планшете в прихожей.</p><ul><li>Температуру измеряет <b>датчик в гостиной</b>. Котёл включается, когда становится чуть холоднее заданного, и выключается, когда чуть теплее.</li><li>Изменения ощущаются через <b>15–30 минут</b> — на максимуме быстрее не нагреется.</li><li>Комфортно: <b>21–23 °C</b>.</li></ul><h3>Кондиционер</h3><ul><li>Используйте <b>пульт</b> или планшет: летом <i>Cool</i>, при необходимости <i>Heat</i> или <i>Dry</i>.</li><li>Комфортно: около <b>20–22 °C</b> — ниже быстрее не охладит.</li><li>Пока работает кондиционер, держите окна и балконную дверь <b>закрытыми</b>; выключайте его, когда уходите.</li></ul>`,
+light:`<ul><li>Настенные выключатели работают как обычно.</li><li>На планшете в прихожей для каждой комнаты есть кнопки <b>Warm / Neutral / Cool / Night</b> и цвета.</li><li>Свет в ванной включается и выключается <b>автоматически</b>.</li></ul><p class="note">Планшет работает в тестовом режиме и может реагировать с задержкой — выключатели работают всегда. Если какая-то автоматизация не подходит (вытяжка в ванной, лента на кухне, подсветка под кроватью, климат), отключите её на планшете или напишите мне.</p>`,
+kit:`<ul><li>Пожалуйста, всегда включайте <b>вытяжку</b> во время готовки — автоматически включится дополнительный вентилятор в воздуховоде.</li><li>Просим не готовить с продуктами, оставляющими <b>сильный стойкий запах</b>. Если после выезда понадобится профессиональная чистка, взимается плата за уборку.</li></ul>`,
+fun:`<h3>Колонки Google Nest (ванная и гостиная)</h3><p>Управляйте Spotify голосом — команды на английском:</p><ul class="cmd"><li>“Hey Google, play music”</li><li>“Hey Google, play some relaxing music”</li><li>“Hey Google, play [song / artist / playlist]”</li><li>“Hey Google, pause / resume / stop”</li><li>“Hey Google, next / shuffle”</li><li>“Hey Google, volume 3” (1–10)</li></ul><h3>Xbox и телевизор</h3><p>Отключите один из HDMI-кабелей сзади телевизора (местное ТВ или Android-приставка для Netflix) и подключите вместо него HDMI-кабель Xbox.</p>`,
+lin:`<p>При проживании от 10 дней мы предоставляем <b>два комплекта постельного белья и два полотенца на гостя</b>, или <b>три комплекта</b> при проживании от 3 недель. Промежуточная уборка не входит — если что-то нужно починить или заменить, просто напишите мне.</p>`,
+rules:`<div class="rules"><div><b>До 2 гостей</b><span>с ночёвкой</span></div><div><b>Тихие часы</b><span>23:00 – 09:00</span></div><div><b>Не курить</b><span>включая вейпы</span></div><div><b>Без животных</b><span>&nbsp;</span></div><div><b>Без мероприятий</b><span>и вечеринок</span></div><div><b>Без коммерческой</b><span>фото- и видеосъёмки</span></div></div><ul><li>Держите громкость музыки и ТВ на уровне жилого дома и бережно относитесь к общим зонам (подъезд, лифт, парковка).</li><li>Только <b>свежий воздух</b> — при следах курения взимается плата за глубокую уборку.</li><li>Инструкции по заселению приходят в сообщениях Airbnb; заселение третьих лиц не допускается.</li><li>Карточки от подъезда: утерянная или невозвращённая — <b>$20 за каждую</b>.</li><li>Пожалуйста, <b>не отключайте, не перемещайте и не меняйте</b> роутеры, хабы и датчики.</li><li>Общение и оплата — только на <b>Airbnb</b>. Серьёзные нарушения могут повлечь доплаты или отмену проживания по правилам Airbnb.</li></ul>`}},
+ka:{title:"თქვენი სახლი თბილისში",sub:"ყველაფერი, რაც ყოფნისას გჭირდებათ — თქვენს ტელეფონში.",foot:"M3 Saburtalo · თბილისი · კითხვები? მომწერეთ Airbnb-ზე.",
+nav:{out:"გასვლა",door:"კარი",del:"მიტანა",sos:"საგანგებო",heat:"გათბობა",light:"განათება",kit:"სამზარეულო",fun:"მუსიკა და TV",lin:"თეთრეული",rules:"წესები"},
+sec:{
+out:`<p>გასვლის დრო</p><div class="big">12:00</div><h3>წასვლამდე</h3><ul><li>გთხოვთ, <b>საძინებლის ფანჯარა</b> და <b>აივნის კარი</b> დატოვოთ ოდნავ ღია <b>განიავების რეჟიმში</b> (ღიაა მხოლოდ ზედა ნაწილი) — სახელური აწიეთ <b>ზემოთ</b>.</li><li>გამორთეთ განათება და კონდიციონერი.</li><li>გასაღებები <b>და სადარბაზოს ბარათები</b> დატოვეთ მაგიდაზე — გთხოვთ, თან არ წაიღოთ <b>(დაკარგული ბარათი — $20)</b>.</li></ul><div class="callout">თუ <b>გვიან გასვლა</b> მოგიხერხდებათ, მომწერეთ სასურველი დრო — შევეცდები ყველაფერი მოვაგვარო.</div>`,
+door:`<ul><li>ყოველ ჯერზე, როცა შედიხართ ან გამოდიხართ, აწიეთ კარის სახელური <b>ზემოთ</b> — ასე ჭკვიანი საკეტი კარს ბოლომდე დაკეტავს.</li><li>უსაფრთხოებისთვის <b>არ გაუზიაროთ წვდომის კოდები</b> თქვენი ჯგუფის გარეთ.</li></ul>`,
+del:`<p><b>მეორე სადარბაზოს</b> კარის გაღება კურიერისთვის დისტანციურად შეგიძლიათ:</p><ol><li>სთხოვეთ კურიერს, <b>მე-2 სადარბაზოსთან</b> დომოფონზე აკრიფოს <b>63</b>.</li><li>დარეკავს დომოფონი <b>ბინის შესასვლელში</b> — უბრალოდ უპასუხეთ.</li><li>კარის გასაღებად დააჭირეთ <b>ლურჯ ღილაკს</b>.</li></ol>`,
+sos:`<div class="big">112</div><p>პოლიცია, სახანძრო, სასწრაფო — ნებისმიერი ტელეფონიდან, უფასოდ, ინგლისურადაც.</p><p><b>პირველადი დახმარების ყუთი:</b> ტელევიზორის ქვეშ კარადაში.</p>`,
+heat:`<h3>გათბობა</h3><p>გათბობა მუშაობს <b>ავტომატურად</b> — დააყენეთ სასურველი ტემპერატურა შესასვლელში მდებარე პლანშეტზე.</p><ul><li>ტემპერატურას ზომავს <b>მისაღებში მდებარე სენსორი</b>. ქვაბი ირთვება, როცა დაყენებულზე ოდნავ ცივა, და ითიშება, როცა ოდნავ თბილა.</li><li>ცვლილება იგრძნობა <b>15–30 წუთში</b> — მაქსიმუმზე უფრო სწრაფად არ გათბება.</li><li>კომფორტული: <b>21–23 °C</b>.</li></ul><h3>კონდიციონერი</h3><ul><li>გამოიყენეთ <b>პულტი</b> ან პლანშეტი: ზაფხულში <i>Cool</i>, საჭიროებისას <i>Heat</i> ან <i>Dry</i>.</li><li>კომფორტული: დაახლოებით <b>20–22 °C</b> — უფრო დაბალზე უფრო სწრაფად არ გააგრილებს.</li><li>მუშაობისას ფანჯრები და აივნის კარი <b>დახურული</b> იყოს; გასვლისას გამორთეთ.</li></ul>`,
+light:`<ul><li>კედლის ჩამრთველები ჩვეულებრივ მუშაობს.</li><li>შესასვლელის პლანშეტზე ყველა ოთახს აქვს <b>Warm / Neutral / Cool / Night</b> და ფერების ღილაკები.</li><li>აბაზანის განათება <b>ავტომატურად</b> ირთვება და ითიშება.</li></ul><p class="note">პლანშეტი სატესტო რეჟიმშია და შეიძლება დაყოვნებით უპასუხოს — ჩამრთველები ყოველთვის მუშაობს. თუ რომელიმე ავტომატიზაცია არ მოგწონთ, გამორთეთ პლანშეტზე ან მომწერეთ.</p>`,
+kit:`<ul><li>საჭმლის მომზადებისას ყოველთვის ჩართეთ <b>გამწოვი</b> — ავტომატურად ჩაირთვება დამატებითი ვენტილატორი.</li><li>გთხოვთ, მოერიდოთ <b>მძაფრი, ხანგრძლივი სუნის</b> მქონე პროდუქტებს. თუ გასვლის შემდეგ პროფესიონალური დასუფთავება დასჭირდება, დაგეკისრებათ დამატებითი საფასური.</li></ul>`,
+fun:`<h3>Google Nest დინამიკები (აბაზანა და მისაღები)</h3><p>მართეთ Spotify ხმით — ბრძანებები ინგლისურად:</p><ul class="cmd"><li>“Hey Google, play music”</li><li>“Hey Google, play some relaxing music”</li><li>“Hey Google, play [song / artist / playlist]”</li><li>“Hey Google, pause / resume / stop”</li><li>“Hey Google, next / shuffle”</li><li>“Hey Google, volume 3” (1–10)</li></ul><h3>Xbox და ტელევიზორი</h3><p>გამოაერთეთ ტელევიზორის უკანა მხარეს ერთ-ერთი HDMI კაბელი (ადგილობრივი არხები ან Netflix-ის Android ბოქსი) და შეაერთეთ Xbox-ის HDMI კაბელი.</p>`,
+lin:`<p>10 დღე და მეტი ყოფნისას გთავაზობთ <b>თეთრეულის ორ კომპლექტს და ორ პირსახოცს თითო სტუმარზე</b>, ან <b>სამ კომპლექტს</b> 3 კვირა და მეტი ყოფნისას. შუალედური დასუფთავება არ შედის — თუ რამე საჭიროებს შეკეთებას ან შეცვლას, მომწერეთ.</p>`,
+rules:`<div class="rules"><div><b>მაქს. 2 სტუმარი</b><span>ღამისთევით</span></div><div><b>სიჩუმის საათები</b><span>23:00 – 09:00</span></div><div><b>მოწევა აკრძალულია</b><span>ვეიპის ჩათვლით</span></div><div><b>ცხოველების გარეშე</b><span>&nbsp;</span></div><div><b>ღონისძიებების გარეშე</b><span>და წვეულებების</span></div><div><b>კომერციული</b><span>ფოტო/ვიდეო აკრძალულია</span></div></div><ul><li>მუსიკისა და TV-ის ხმა იყოს საცხოვრებელი სახლის შესაფერისი; გაუფრთხილდით საერთო სივრცეებს (სადარბაზო, ლიფტი, პარკინგი).</li><li>მხოლოდ <b>სუფთა ჰაერი</b> — მოწევის კვალის შემთხვევაში დაგეკისრებათ ღრმა დასუფთავების საფასური.</li><li>შესვლის ინსტრუქციები მოდის Airbnb-ის შეტყობინებებში; მესამე პირების შესვლა დაუშვებელია.</li><li>სადარბაზოს ბარათები: დაკარგული ან დაუბრუნებელი — <b>$20 თითოეულზე</b>.</li><li>გთხოვთ, <b>არ გამორთოთ, არ გადაადგილოთ და არ შეცვალოთ</b> როუტერები, ჰაბები და სენსორები.</li><li>მიმოწერა და გადახდა მხოლოდ <b>Airbnb</b>-ზე. სერიოზულმა დარღვევამ შეიძლება გამოიწვიოს დამატებითი გადასახადი ან ჯავშნის გაუქმება.</li></ul>`}}};
+const ORDER=["out","door","del","sos","heat","light","kit","fun","lin","rules"];
+const main=document.getElementById("main"),nav=document.getElementById("nav");
+function render(l){
+  const d=T[l]||T.en;
+  document.documentElement.lang=l;
+  document.getElementById("h-title").textContent=d.title;
+  document.getElementById("h-sub").textContent=d.sub;
+  document.getElementById("foot").textContent=d.foot;
+  nav.innerHTML=ORDER.map(k=>`<a href="#${k}">${d.nav[k]}</a>`).join("");
+  main.innerHTML=ORDER.map(k=>`<section class="sec" id="${k}"><h2><span class="k"></span>${d.nav[k]}</h2>${d.sec[k]}</section>`).join("");
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
+  try{localStorage.setItem("m3lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>render(b.dataset.l)));
+let start="en";
+try{start=localStorage.getItem("m3lang")||(navigator.language||"en").slice(0,2)}catch(e){}
+if(!T[start])start="en";
+render(start);
+}
+</script>
+</body>
+</html>
