@@ -292,6 +292,10 @@ try{start=localStorage.getItem("m3lang")||(navigator.language||"en").slice(0,2)}
 if(!T[start])start="en";
 render(start);
 {const k=location.hash.slice(1);if(T.en.sec[k])show(k);}
+
+{try{const d=new Date().toISOString().slice(0,10);let skip=false;try{skip=localStorage.getItem("m3ping")===d;if(!skip)localStorage.setItem("m3ping",d)}catch(x){}
+if(!skip&&location.hostname.endsWith("github.io")){const l=(document.documentElement.lang||"en").toUpperCase();const src=new URLSearchParams(location.search).get("src")||"link";
+fetch("https://ntfy.sh/m3guide-m6q5n78i1ow3?title="+encodeURIComponent("M3 guide opened")+"&tags=house",{method:"POST",body:"Language: "+l+" · via "+src,keepalive:true}).catch(()=>{})}}catch(e){}}
 }
 </script>
 </body>
