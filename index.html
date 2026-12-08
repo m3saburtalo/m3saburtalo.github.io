@@ -245,7 +245,7 @@ function navHTML(u){
   const y="https://yandex.com/maps/?rtext=~"+ll+"&rtt=auto";
   const yg="https://3.redirect.appmetrica.yandex.com/route?end-lat="+HOME.lat+"&end-lon="+HOME.lng+"&ref=m3saburtalo&appmetrica_tracking_id=1178268795219780156";
   const b=(href,c,p,n,s,x="")=>`<a class="nb"${x} href="${href}" target="_blank" rel="noopener">${chip(c,p)}<span><b>${n}</b><small>${s}</small></span></a>`;
-  return `<h2>${u.nv}<small>${HOME.addr} · ${u.nvs}</small></h2><div class="navg">${b(g,"#2b7de9",PIN,"Google Maps",u.rt)}${b(y,"#fc3f1d",PIN,"Yandex Maps",u.rt)}${b(yg,"#f5c400",CAR,"Yandex Go",u.tx)}${b("#bolt","#34d186",CAR,"Bolt",u.tx,' data-bolt="1"')}</div>`;
+  return `<h2>${u.nv}<small>Luxury and Smart Home Apartment · ${u.nvs}</small></h2><div class="navg">${b(g,"#2b7de9",PIN,"Google Maps",u.rt)}${b(y,"#fc3f1d",PIN,"Yandex Maps",u.rt)}${b(yg,"#f5c400",CAR,"Yandex Go",u.tx)}${b("#bolt","#34d186",CAR,"Bolt",u.tx,' data-bolt="1"')}</div>`;
 }
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
 function openBolt(){
