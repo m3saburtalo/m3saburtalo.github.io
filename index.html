@@ -235,7 +235,7 @@ out:'<rect x="4" y="7" width="16" height="12" rx="2.5"/><path d="M9 7V4.5h6V7M4 
 sos:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'};
 const C={door:"#f59e0b",wifi:"#3b82f6",lin:"#ec4899",rules:"#8b5cf6",heat:"#ef4444",light:"#eab308",kit:"#f97316",wash:"#06b6d4",fun:"#a855f7",del:"#10b981",trash:"#64748b",out:"#14b8a6",sos:"#dc2626"};
 const ic=k=>`<span class="chip" style="background:${C[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg></span>`;
-const HOME={lat:41.750268,lng:44.771232,addr:"Marshal Gelovanis gamziri, 23კ7"};
+const HOME={lat:41.750268,lng:44.771232,addr:"Marshal Gelovanis gamziri, 23კ7",bolt:"23 კორპ. 8 მარშალ გელოვანის გამზირი"};
 const PIN='<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>';
 const CAR='<path d="M5 17h14M6 17v2M18 17v2M4 13l2-5.5A2 2 0 0 1 7.9 6h8.2a2 2 0 0 1 1.9 1.5L20 13v4H4z"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/>';
 const chip=(c,p)=>`<span class="chip" style="background:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span>`;
@@ -249,7 +249,7 @@ function navHTML(u){
 }
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
 function openBolt(){
-  try{navigator.clipboard.writeText(HOME.addr)}catch(x){}
+  try{navigator.clipboard.writeText(HOME.bolt)}catch(x){}
   toast(CUR.bc);
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
   const store=ios?"https://apps.apple.com/app/id675033630":"https://play.google.com/store/apps/details?id=ee.mtakso.client";
