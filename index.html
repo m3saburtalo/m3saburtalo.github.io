@@ -834,7 +834,7 @@ async function gate(){const live=location.hostname.endsWith("github.io"),qs=new 
  const done=s=>{GUEST.st=s;document.documentElement.classList.remove("gk");if(!["ok","grace","open"].includes(s))gateShow(s);if(live)gNotify(s);};
  let tk=null;const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
  for(const u of ["https://raw.githubusercontent.com/m3saburtalo/m3saburtalo.github.io/main/tokens.json?t="+Date.now(),"./tokens.json?t="+Date.now()]){try{const r=await Promise.race([fetch(u,{cache:"no-store"}),tm(4000)]);if(r.ok){tk=await r.json();break}}catch(e){}}
- if(!tk||!tk.t||!crypto.subtle)return done("open");
+ if(!crypto.subtle)return done("open");if(!tk||!tk.t){if(!g)return done("nocode");if(/^HM[A-Z0-9]{8}$/.test(g)||await sha("m3:"+g)==="655b3dda9fbb263a05aaadb8434be3bf7346c49ebccfdaf03df4d9bc43222a37")return done("ok");return done("invalid");}
  if(!g)return done("nocode");
  const e=tk.t[await sha("m3:"+g)],d=tbDate();
  if(e){if(d<e[0])return done("early");if(d>e[1])return done("expired");return done("ok");}
