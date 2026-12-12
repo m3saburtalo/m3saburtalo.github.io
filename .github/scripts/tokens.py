@@ -58,6 +58,16 @@ for part in re.split(r"[;,\n]+", os.environ.get("OVR", "")):
     start = t[k][0] if k in t else today.isoformat()
     t[k] = [min(start, today.isoformat()), until]
 
+# Hashed overrides kept in the repo (codes are not readable): {"<sha256 of m3:CODE>": "YYYY-MM-DD"}
+if os.path.exists("overrides.json"):
+    try:
+        for k, until in json.load(open("overrides.json")).items():
+            if re.fullmatch(r"[0-9a-f]{64}", k) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", until):
+                start = t[k][0] if k in t else today.isoformat()
+                t[k] = [min(start, today.isoformat()), until]
+    except Exception as e:
+        print("overrides.json ignored:", e)
+
 t = dict(sorted(t.items()))
 if t == old:
     print(f"No changes ({len(fresh)} bookings in iCal)")
