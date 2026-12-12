@@ -762,7 +762,9 @@ async function geo(){const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
  try{const r=await Promise.race([fetch("https://api.ipify.org?format=json"),tm(3000)]);if(r.ok){const j=await r.json();return {ip:j.ip,loc:"",org:""}}}catch(e){}
  return {ip:"?",loc:"",org:""};}
 (async()=>{try{if(!location.hostname.endsWith("github.io"))return;const src=new URLSearchParams(location.search).get("src")||"link";const g=await geo();const lang=(document.documentElement.lang||"en").toUpperCase();
- const body=["🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr(),"Language: "+lang+" · via "+src].join("\n");
+ let dv=null;try{dv=JSON.parse(localStorage.getItem("m3dev")||"null")}catch(e){}if(!dv||!dv.id){dv={id:Math.random().toString(36).slice(2,6),n:0,f:Date.now()}}dv.n=(dv.n||0)+1;try{localStorage.setItem("m3dev",JSON.stringify(dv))}catch(e){}
+ const fd=new Date(dv.f).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tbilisi"});
+ const body=["🔁 Visit #"+dv.n+" · device "+dv.id+(dv.n>1?" · first seen "+fd:" · new device"),"🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr(),"Language: "+lang+" · via "+src].join("\n");
  fetch("https://ntfy.sh/m3guide-m6q5n78i1ow3?title="+encodeURIComponent("M3 guide opened")+"&tags=house",{method:"POST",body,keepalive:true}).catch(()=>{});}catch(e){}})();
 }
 (function(){const mq=matchMedia("(min-width:1000px)");const fit=()=>{const c=document.getElementById("contc"),s=document.getElementById("side"),f=document.getElementById("foot");if(!c||!s)return;if(mq.matches){if(c.parentNode!==s)s.appendChild(c);}else if(c.parentNode===s&&f){f.before(c);}};fit();mq.addEventListener?mq.addEventListener("change",fit):mq.addListener(fit);})();
