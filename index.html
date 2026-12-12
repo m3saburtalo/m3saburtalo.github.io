@@ -820,7 +820,7 @@ async function gNotify(st){try{const g=await geo();const lang=(document.document
  const bot=navigator.webdriver||BOTUA.test(navigator.userAgent)||BOTORG.test(g.org||"");
  const who=GUEST.n||"guest";const T0={ok:"📖 Guide opened — "+who,grace:"📖 Guide opened — "+who+" (new booking, 24h grace)",open:"📖 Guide opened",early:"⏳ Too early — "+who,expired:"⛔ Expired link — "+who,nocode:"👤 Unknown visitor (no code)",invalid:"👤 Unknown visitor (bad code)"};
  const title=(bot?"🤖 Likely bot · ":"")+(T0[st]||st);
- const body=[GUEST.g?"Code: "+GUEST.g:"","🔁 Visit #"+dv.n+" · device "+dv.id+(dv.n>1?" · first seen "+fd:" · new device"),"🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr()+" · "+lang+" · via "+src].filter(Boolean).join("\n");
+ const body=[GUEST.g?"Code: "+GUEST.g+(GUEST.n?" · "+GUEST.n:""):"","🔁 Visit #"+dv.n+" · device "+dv.id+(dv.n>1?" · first seen "+fd:" · new device"),"🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr()+" · "+lang+" · via "+src].filter(Boolean).join("\n");
  fetch("https://ntfy.sh/m3guide-m6q5n78i1ow3?title="+encodeURIComponent(title)+"&tags="+(bot?"robot":(st==="ok"||st==="grace"||st==="open"?"house":"warning")),{method:"POST",body,keepalive:true}).catch(()=>{});}catch(e){}}
 function gateShow(kind){const L=GATE_L[document.documentElement.lang]||GATE_L.en;const msg=kind==="early"?L[3]:kind==="expired"?L[2]:L[1];
  const d=document.createElement("div");d.id="gate";d.innerHTML=`<div class="gtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b></b><p></p><a class="gtb" href="https://www.airbnb.com/guest/messages" target="_blank" rel="noopener"></a></div>`;
