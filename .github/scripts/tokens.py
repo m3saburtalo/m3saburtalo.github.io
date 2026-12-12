@@ -6,7 +6,7 @@ Env:
   OVR   - optional manual overrides (GitHub variable GUEST_OVERRIDES), e.g.
           "HMABC12345=2026-12-20; NODAR=2099-12-31"
 Each entry: sha256("m3:"+CODE) -> [first_day, last_day] (Tbilisi dates, inclusive).
-A link works from 2 days before check-in until the end of check-out day.
+A link works from 7 days before check-in until the end of check-out day.
 """
 import os, re, sys, json, hashlib, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -35,7 +35,7 @@ for ev in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
     e = re.search(r"DTEND[^:\n]*:(\d{8})", ev)
     if not (m and s and e):
         continue
-    fresh[h(m.group(1))] = [(d8(s.group(1)) - timedelta(days=2)).isoformat(), d8(e.group(1)).isoformat()]
+    fresh[h(m.group(1))] = [(d8(s.group(1)) - timedelta(days=7)).isoformat(), d8(e.group(1)).isoformat()]
 
 old = {}
 if os.path.exists(OUT):
