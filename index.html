@@ -305,7 +305,7 @@ html.bigtxt .wrap.dsk{zoom:1;max-width:1440px}html.bigtxt #pane{zoom:1.12}
 .dv-a #lcol #tiles .ts.tsos{color:#f87171!important;font-weight:700!important}@media (max-width:1100px){.dv-a #rcol .side{display:none!important}}@media (max-width:1050px){.dv-a #lcol #tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .dv-a #pane{grid-column:1;min-width:0}.dv-a #rcol{grid-column:2;display:flex;flex-direction:column;gap:18px;position:sticky;top:130px}
 .dv-a #rcol .side{display:flex;flex-direction:column;gap:14px;position:static;max-height:none;padding:0;overflow:visible}
-}html.gk body>*{visibility:hidden}#gate{position:fixed;inset:0;z-index:200;background:var(--bg,#0f1720);display:flex;align-items:center;justify-content:center;padding:24px}body:has(#gate)>*:not(#gate){display:none!important}.gtc{max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink,#f1f5f9)}.gtc svg{width:56px;height:56px;fill:none;stroke:#5eead4;stroke-width:1.6;stroke-linejoin:round}.gtc b{font-size:22px;line-height:1.3}.gtc p{margin:0;color:var(--soft,#cbd5e1);font-size:15.5px;line-height:1.5}.gtb{margin-top:6px;display:inline-block;background:#ff385c;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px}</style>
+}html.gk body>*{visibility:hidden}#gate{position:fixed;left:0;top:0;width:100vw;height:100vh;transform:none;font:16px/1.55 Manrope,"Noto Sans Georgian",system-ui,sans-serif;z-index:200;background:var(--bg,#0f1720);display:flex;align-items:center;justify-content:center;padding:24px}html.gated body{display:none!important}html.gated{overflow:hidden}.gtc{max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink,#f1f5f9)}.gtc svg{width:56px;height:56px;fill:none;stroke:#5eead4;stroke-width:1.6;stroke-linejoin:round}.gtc b{font-size:22px;line-height:1.3}.gtc p{margin:0;color:var(--soft,#cbd5e1);font-size:15.5px;line-height:1.5}.gtb{margin-top:6px;display:inline-block;background:#ff385c;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -824,14 +824,14 @@ async function gNotify(st){try{const g=await geo();const lang=(document.document
  fetch("https://ntfy.sh/m3guide-m6q5n78i1ow3?title="+encodeURIComponent(title)+"&tags="+(bot?"robot":(st==="ok"||st==="grace"||st==="open"?"house":"warning")),{method:"POST",body,keepalive:true}).catch(()=>{});}catch(e){}}
 function gateShow(kind){const L=GATE_L[document.documentElement.lang]||GATE_L.en;const msg=kind==="early"?L[3]:kind==="expired"?L[2]:L[1];
  const d=document.createElement("div");d.id="gate";d.innerHTML=`<div class="gtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b></b><p></p><a class="gtb" href="https://www.airbnb.com/guest/messages" target="_blank" rel="noopener"></a></div>`;
- d.querySelector("b").textContent=L[0]+(GUEST.n?", "+GUEST.n:"");d.querySelector("p").textContent=msg;d.querySelector("a").textContent=L[4];document.body.appendChild(d);}
+ d.querySelector("b").textContent=L[0]+(GUEST.n?", "+GUEST.n:"");d.querySelector("p").textContent=msg;d.querySelector("a").textContent=L[4];document.documentElement.classList.add("gated");document.documentElement.appendChild(d);}
 async function gate(){const live=location.hostname.endsWith("github.io"),qs=new URLSearchParams(location.search),force=qs.get("gate")==="1";
  let st={};try{st=JSON.parse(localStorage.getItem("m3g")||"{}")||{}}catch(e){}
  let g=(qs.get("g")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16),n=(qs.get("n")||"").replace(/[<>{}"\\]/g,"").trim().slice(0,30);
- if(g){if(g!==st.g)st={g,f:Date.now()};if(n)st.n=n;try{localStorage.setItem("m3g",JSON.stringify(st))}catch(e){}}else{g=st.g||"";n=st.n||"";}
+ const fresh=!!g;if(g){if(g!==st.g)st={g,f:Date.now()};if(n)st.n=n;}else{g=st.g||"";n=st.n||"";}
  GUEST.g=g;GUEST.n=n;if(typeof tick==="function")try{tick()}catch(e){}
  if(!live&&!force){GUEST.st="preview";return;}
- const done=s=>{GUEST.st=s;document.documentElement.classList.remove("gk");if(!["ok","grace","open"].includes(s))gateShow(s);if(live)gNotify(s);};
+ const done=s=>{if(fresh&&["ok","grace","early"].includes(s)){try{localStorage.setItem("m3g",JSON.stringify(st))}catch(e){}}if(!fresh&&["expired","invalid"].includes(s)){try{localStorage.removeItem("m3g")}catch(e){}}GUEST.st=s;document.documentElement.classList.remove("gk");if(!["ok","grace","open"].includes(s))gateShow(s);if(live)gNotify(s);};
  let tk=null;const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
  for(const u of ["https://raw.githubusercontent.com/m3saburtalo/m3saburtalo.github.io/main/tokens.json?t="+Date.now(),"./tokens.json?t="+Date.now()]){try{const r=await Promise.race([fetch(u,{cache:"no-store"}),tm(4000)]);if(r.ok){tk=await r.json();break}}catch(e){}}
  if(!crypto.subtle)return done("open");if(!tk||!tk.t){if(!g)return done("nocode");if(/^HM[A-Z0-9]{8}$/.test(g)||await sha("m3:"+g)==="655b3dda9fbb263a05aaadb8434be3bf7346c49ebccfdaf03df4d9bc43222a37")return done("ok");return done("invalid");}
