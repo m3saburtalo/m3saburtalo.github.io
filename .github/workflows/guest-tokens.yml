@@ -1,0 +1,32 @@
+name: Guest links
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guest-tokens
+  cancel-in-progress: false
+
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build tokens.json from Airbnb calendar
+        run: python3 .github/scripts/tokens.py
+        env:
+          ICAL: ${{ secrets.AIRBNB_ICAL }}
+          OVR: ${{ vars.GUEST_OVERRIDES }}
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tokens.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update guest links"
+          git push

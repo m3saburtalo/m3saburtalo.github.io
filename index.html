@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<script>if(location.hostname.endsWith("github.io")||/[?&]gate=1/.test(location.search))document.documentElement.classList.add("gk")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1720"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="M3 Guide"><meta name="color-scheme" content="dark">
@@ -303,7 +305,7 @@ html.bigtxt .wrap.dsk{zoom:1;max-width:1440px}html.bigtxt #pane{zoom:1.12}
 .dv-a #lcol #tiles .ts.tsos{color:#f87171!important;font-weight:700!important}@media (max-width:1100px){.dv-a #rcol .side{display:none!important}}@media (max-width:1050px){.dv-a #lcol #tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .dv-a #pane{grid-column:1;min-width:0}.dv-a #rcol{grid-column:2;display:flex;flex-direction:column;gap:18px;position:sticky;top:130px}
 .dv-a #rcol .side{display:flex;flex-direction:column;gap:14px;position:static;max-height:none;padding:0;overflow:visible}
-}</style>
+}html.gk body>*{visibility:hidden}#gate{position:fixed;inset:0;z-index:200;background:var(--bg,#0f1720);display:flex;align-items:center;justify-content:center;padding:24px}body:has(#gate)>*:not(#gate){display:none!important}.gtc{max-width:380px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink,#f1f5f9)}.gtc svg{width:56px;height:56px;fill:none;stroke:#5eead4;stroke-width:1.6;stroke-linejoin:round}.gtc b{font-size:22px;line-height:1.3}.gtc p{margin:0;color:var(--soft,#cbd5e1);font-size:15.5px;line-height:1.5}.gtb{margin-top:6px;display:inline-block;background:#ff385c;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:14px}</style>
 </head>
 <body>
 <div class="wrap">
@@ -583,7 +585,7 @@ function tbNow(){try{const p=new Intl.DateTimeFormat("en-GB",{hour:"numeric",mon
 function secBody(k,d){if(G[k]){const L=G[k];const tb=x=>x==="near"?(()=>{const l=Object.keys(T).find(z=>T[z]===d)||"en";const h=nearHTML(U[l]||U.en);const i=h.indexOf('<div class="ndb">');return h.slice(i,h.lastIndexOf("</details>"));})():x==="rules"?secBody("rules",d)+`<h3>${d.nav.kit}</h3>`+secBody("kit",d):secBody(x,d);return `<div class="htb" role="tablist" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map((x,j)=>`<button type="button" class="htab${j?"":" on"}" data-t="${x}" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true" class="ta ta-${x}" style="stroke:${C[x]};color:${C[x]}">${TA[x]||P[x]}</svg><span>${d.nav[x]}</span></button>`).join("")}</div>${L.map((x,j)=>`<div class="hpn" data-t="${x}"${j?" hidden":""}>${tb(x)}</div>`).join("")}`;}if(k==="nav"){const l=Object.keys(T).find(x=>T[x]===d)||"en";const h=navHTML(U[l]||U.en);const i=h.indexOf('<div class="ndb">');return h.slice(i,h.lastIndexOf("</details>"));}if(k==="good"){const l=Object.keys(T).find(x=>T[x]===d)||"en";const u=U[l]||U.en;const st=(d.sec.sos||"").replace(/<div class="big">.*?<\/div>/,"").replace(/<\/?p>/g," ").replace(/<\/?b>/g,"").trim();return `<a class="gkr gks" href="tel:112"><svg viewBox="0 0 24 24" aria-hidden="true">${P.sos}</svg><div><b>${u.sos} · 112</b><span>${st}</span></div></a>`+goodHTML(u);}let b=d.sec[k];if(k==="heat"){const m=tbNow().m;if(m>=5&&m<=9){const p=b.split(/(?=<h3>)/);if(p.length===2)b=p[1]+p[0];}}return b;}
 const TOD={dawn:["255,166,110,.34","244,114,182,.24"],day:["94,234,212,.22","96,165,250,.16"],dusk:["251,140,50,.34","217,70,239,.24"],night:["59,110,246,.30","129,92,246,.24"]};
 function tick(){const h=tbNow().h,u=CUR;if(!u)return;const ph=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<21?"dusk":"night";const r=document.documentElement.style;r.setProperty("--g1",`rgba(${TOD[ph][0]})`);r.setProperty("--g2",`rgba(${TOD[ph][1]})`);document.documentElement.dataset.tod=ph;
- $("h1").textContent=h>=5&&h<12?u.gm:h>=12&&h<18?u.ga:u.ge;
+ $("h1").textContent=(h>=5&&h<12?u.gm:h>=12&&h<18?u.ga:u.ge)+(window.GUEST&&GUEST.n?", "+GUEST.n:"");
  const nb=$("ngt");if(nb){const on=h>=22||h<9;nb.hidden=!on;if(on)nb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><div><b>${u.nq}</b><span>${u.nqs}</span></div>`;}}
 setInterval(()=>{try{tick()}catch(e){}},5*60e3);
 for(const x of Object.keys(T)){T[x].nav.good=(U[x]||U.en).gk;T[x].sec.good="1";}
@@ -790,16 +792,57 @@ render(start);
 
 {const k=location.hash.slice(1);if(T.en.sec[k]||G[k]||k==="good"||k==="nav")show(k);}
 
+const GATE_L={
+en:["Welcome to M3 Saburtalo","Please open this guide with the personal link from your Airbnb messages.","This link is no longer active. If you're still staying with us or need help, please message your host on Airbnb.","Your guide opens 2 days before check-in. See you soon!","Open Airbnb messages"],
+ru:["Добро пожаловать в M3 Saburtalo","Откройте гид по личной ссылке из сообщений Airbnb.","Эта ссылка больше не действует. Если вы ещё у нас или нужна помощь — напишите хозяину в Airbnb.","Гид откроется за 2 дня до заезда. До встречи!","Открыть сообщения Airbnb"],
+ka:["კეთილი იყოს თქვენი მობრძანება M3 Saburtalo-ში","გთხოვთ, გახსნათ გზამკვლევი პირადი ბმულით Airbnb-ის შეტყობინებებიდან.","ეს ბმული აღარ მოქმედებს. თუ ჯერ კიდევ ჩვენთან ხართ ან დახმარება გჭირდებათ, მისწერეთ მასპინძელს Airbnb-ში.","გზამკვლევი გაიხსნება შესვლამდე 2 დღით ადრე. მალე შევხვდებით!","Airbnb-ის შეტყობინებები"],
+fr:["Bienvenue à M3 Saburtalo","Veuillez ouvrir ce guide avec le lien personnel reçu dans vos messages Airbnb.","Ce lien n'est plus actif. Si vous séjournez encore chez nous ou avez besoin d'aide, écrivez à votre hôte sur Airbnb.","Votre guide s'ouvre 2 jours avant l'arrivée. À bientôt !","Ouvrir les messages Airbnb"],
+it:["Benvenuti a M3 Saburtalo","Apri questa guida con il link personale ricevuto nei messaggi Airbnb.","Questo link non è più attivo. Se soggiorni ancora da noi o hai bisogno di aiuto, scrivi all'host su Airbnb.","La guida si apre 2 giorni prima del check-in. A presto!","Apri i messaggi Airbnb"],
+es:["Bienvenido a M3 Saburtalo","Abre esta guía con el enlace personal de tus mensajes de Airbnb.","Este enlace ya no está activo. Si sigues alojado con nosotros o necesitas ayuda, escribe a tu anfitrión en Airbnb.","Tu guía se abre 2 días antes del check-in. ¡Hasta pronto!","Abrir mensajes de Airbnb"],
+de:["Willkommen im M3 Saburtalo","Bitte öffne diesen Guide über den persönlichen Link aus deinen Airbnb-Nachrichten.","Dieser Link ist nicht mehr aktiv. Wenn du noch bei uns wohnst oder Hilfe brauchst, schreib deinem Gastgeber auf Airbnb.","Dein Guide öffnet sich 2 Tage vor dem Check-in. Bis bald!","Airbnb-Nachrichten öffnen"],
+tr:["M3 Saburtalo'ya hoş geldiniz","Lütfen bu rehberi Airbnb mesajlarınızdaki kişisel bağlantıyla açın.","Bu bağlantı artık geçerli değil. Hâlâ bizde kalıyorsanız veya yardıma ihtiyacınız varsa Airbnb'den ev sahibine yazın.","Rehberiniz girişten 2 gün önce açılır. Görüşmek üzere!","Airbnb mesajlarını aç"],
+he:["ברוכים הבאים ל-M3 Saburtalo","אנא פתחו את המדריך דרך הקישור האישי מהודעות Airbnb.","הקישור הזה כבר לא פעיל. אם אתם עדיין אצלנו או צריכים עזרה, כתבו למארח ב-Airbnb.","המדריך ייפתח יומיים לפני הצ'ק-אין. נתראה בקרוב!","פתיחת הודעות Airbnb"],
+ar:["مرحبًا بكم في M3 Saburtalo","يرجى فتح هذا الدليل عبر الرابط الشخصي في رسائل Airbnb.","هذا الرابط لم يعد فعّالًا. إذا كنت لا تزال مقيمًا لدينا أو تحتاج إلى مساعدة، راسل المضيف على Airbnb.","سيُفتح الدليل قبل يومين من تسجيل الوصول. نراكم قريبًا!","فتح رسائل Airbnb"],
+uk:["Ласкаво просимо до M3 Saburtalo","Відкрийте гід за особистим посиланням із повідомлень Airbnb.","Це посилання більше не діє. Якщо ви ще у нас або потрібна допомога — напишіть господарю в Airbnb.","Гід відкриється за 2 дні до заїзду. До зустрічі!","Відкрити повідомлення Airbnb"],
+hy:["Բարի գալուստ M3 Saburtalo","Խնդրում ենք բացել ուղեցույցը Airbnb-ի հաղորդագրություններում ստացված անձնական հղումով։","Այս հղումն այլևս ակտիվ չէ։ Եթե դեռ մեզ մոտ եք կամ օգնության կարիք ունեք, գրեք տանտիրոջը Airbnb-ում։","Ուղեցույցը կբացվի մուտքից 2 օր առաջ։ Կհանդիպենք շուտով։","Բացել Airbnb-ի հաղորդագրությունները"]};
+window.GUEST={n:"",g:"",st:"preview"};
+function tbDate(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tbilisi",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
 function devStr(){const u=navigator.userAgent;const d=/iPad/.test(u)?"iPad":/iPhone/.test(u)?"iPhone":/Android/.test(u)?"Android":/Macintosh/.test(u)?(navigator.maxTouchPoints>1?"iPad":"Mac"):/Windows/.test(u)?"Windows":/Linux/.test(u)?"Linux":"device";const b=/Airbnb/i.test(u)?"Airbnb app":/SamsungBrowser/.test(u)?"Samsung":/Edg\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/FxiOS|Firefox/.test(u)?"Firefox":/CriOS|Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"browser";const pwa=matchMedia("(display-mode: standalone)").matches||navigator.standalone?" · home-screen app":"";return d+", "+b+pwa;}
 async function geo(){const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
  try{const r=await Promise.race([fetch("https://get.geojs.io/v1/ip/geo.json"),tm(3500)]);if(r.ok){const j=await r.json();return {ip:j.ip,loc:[j.country,j.city].filter(Boolean).join(", "),org:j.organization_name||""}}}catch(e){}
  try{const r=await Promise.race([fetch("https://api.ipify.org?format=json"),tm(3000)]);if(r.ok){const j=await r.json();return {ip:j.ip,loc:"",org:""}}}catch(e){}
  return {ip:"?",loc:"",org:""};}
-(async()=>{try{if(!location.hostname.endsWith("github.io"))return;const src=new URLSearchParams(location.search).get("src")||"link";const g=await geo();const lang=(document.documentElement.lang||"en").toUpperCase();
+const BOTUA=/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|inspection|phantom|python|curl|wget|scrap/i,BOTORG=/google|microsoft|amazon|aws|digitalocean|ovh|hetzner|linode|akamai|cloudflare|oracle|alibaba|tencent|contabo|leaseweb|m247|choopa|vultr|facebook|meta platforms|datacamp|hosting|server|cloud/i;
+async function gNotify(st){try{const g=await geo();const lang=(document.documentElement.lang||"en").toUpperCase();const src=new URLSearchParams(location.search).get("src")||"link";
  let dv=null;try{dv=JSON.parse(localStorage.getItem("m3dev")||"null")}catch(e){}if(!dv||!dv.id){dv={id:Math.random().toString(36).slice(2,6),n:0,f:Date.now()}}dv.n=(dv.n||0)+1;try{localStorage.setItem("m3dev",JSON.stringify(dv))}catch(e){}
  const fd=new Date(dv.f).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tbilisi"});
- const body=["🔁 Visit #"+dv.n+" · device "+dv.id+(dv.n>1?" · first seen "+fd:" · new device"),"🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr(),"Language: "+lang+" · via "+src].join("\n");
- fetch("https://ntfy.sh/m3guide-m6q5n78i1ow3?title="+encodeURIComponent("M3 guide opened")+"&tags=house",{method:"POST",body,keepalive:true}).catch(()=>{});}catch(e){}})();
+ const bot=navigator.webdriver||BOTUA.test(navigator.userAgent)||BOTORG.test(g.org||"");
+ const who=GUEST.n||"guest";const T0={ok:"📖 Guide opened — "+who,grace:"📖 Guide opened — "+who+" (new booking, 24h grace)",open:"📖 Guide opened",early:"⏳ Too early — "+who,expired:"⛔ Expired link — "+who,nocode:"👤 Unknown visitor (no code)",invalid:"👤 Unknown visitor (bad code)"};
+ const title=(bot?"🤖 Likely bot · ":"")+(T0[st]||st);
+ const body=[GUEST.g?"Code: "+GUEST.g:"","🔁 Visit #"+dv.n+" · device "+dv.id+(dv.n>1?" · first seen "+fd:" · new device"),"🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr()+" · "+lang+" · via "+src].filter(Boolean).join("\n");
+ fetch("https://ntfy.sh/m3guide-m6q5n78i1ow3?title="+encodeURIComponent(title)+"&tags="+(bot?"robot":(st==="ok"||st==="grace"||st==="open"?"house":"warning"))+(bot?"&priority=1":""),{method:"POST",body,keepalive:true}).catch(()=>{});}catch(e){}}
+function gateShow(kind){const L=GATE_L[document.documentElement.lang]||GATE_L.en;const msg=kind==="early"?L[3]:kind==="expired"?L[2]:L[1];
+ const d=document.createElement("div");d.id="gate";d.innerHTML=`<div class="gtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b></b><p></p><a class="gtb" href="https://www.airbnb.com/guest/messages" target="_blank" rel="noopener"></a></div>`;
+ d.querySelector("b").textContent=L[0]+(GUEST.n?", "+GUEST.n:"");d.querySelector("p").textContent=msg;d.querySelector("a").textContent=L[4];document.body.appendChild(d);}
+async function gate(){const live=location.hostname.endsWith("github.io"),qs=new URLSearchParams(location.search),force=qs.get("gate")==="1";
+ let st={};try{st=JSON.parse(localStorage.getItem("m3g")||"{}")||{}}catch(e){}
+ let g=(qs.get("g")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,16),n=(qs.get("n")||"").replace(/[<>{}"\\]/g,"").trim().slice(0,30);
+ if(g){if(g!==st.g)st={g,f:Date.now()};if(n)st.n=n;try{localStorage.setItem("m3g",JSON.stringify(st))}catch(e){}}else{g=st.g||"";n=st.n||"";}
+ GUEST.g=g;GUEST.n=n;if(typeof tick==="function")try{tick()}catch(e){}
+ if(!live&&!force){GUEST.st="preview";return;}
+ const done=s=>{GUEST.st=s;document.documentElement.classList.remove("gk");if(!["ok","grace","open"].includes(s))gateShow(s);if(live)gNotify(s);};
+ let tk=null;const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
+ for(const u of ["https://raw.githubusercontent.com/m3saburtalo/m3saburtalo.github.io/main/tokens.json?t="+Date.now(),"./tokens.json?t="+Date.now()]){try{const r=await Promise.race([fetch(u,{cache:"no-store"}),tm(4000)]);if(r.ok){tk=await r.json();break}}catch(e){}}
+ if(!tk||!tk.t||!crypto.subtle)return done("open");
+ if(!g)return done("nocode");
+ const e=tk.t[await sha("m3:"+g)],d=tbDate();
+ if(e){if(d<e[0])return done("early");if(d>e[1])return done("expired");return done("ok");}
+ if(/^HM[A-Z0-9]{8}$/.test(g)&&Date.now()-(st.f||0)<864e5)return done("grace");
+ return done(/^HM[A-Z0-9]{8}$/.test(g)?"expired":"invalid");}
+gate().catch(()=>{document.documentElement.classList.remove("gk")});
+setTimeout(()=>{if(document.documentElement.classList.contains("gk")){document.documentElement.classList.remove("gk")}},9000);
+
 }
 
 </script>
