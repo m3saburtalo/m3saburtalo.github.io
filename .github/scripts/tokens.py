@@ -6,7 +6,7 @@ Env:
   OVR   - optional manual overrides (GitHub variable GUEST_OVERRIDES), e.g.
           "HMABC12345=2026-12-20; NODAR=2099-12-31"
 Each entry: sha256("m3:"+CODE) -> [first_day, last_day] (Tbilisi dates, inclusive).
-A link works from 7 days before check-in until the end of check-out day.
+A link works as soon as the booking is in the calendar, until the end of check-out day.
 """
 import os, re, sys, json, hashlib, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -15,6 +15,7 @@ TB = timezone(timedelta(hours=4))
 today = datetime.now(TB).date()
 OUT = "tokens.json"
 KEEP_PAST_DAYS = 400
+OPEN_BEFORE_DAYS = 800  # longer than anyone can book ahead, so the guide opens right after booking
 
 def h(code): return hashlib.sha256(("m3:" + code.upper()).encode()).hexdigest()
 def d8(s): return date(int(s[:4]), int(s[4:6]), int(s[6:8]))
@@ -35,7 +36,7 @@ for ev in re.findall(r"BEGIN:VEVENT(.*?)END:VEVENT", text, re.S):
     e = re.search(r"DTEND[^:\n]*:(\d{8})", ev)
     if not (m and s and e):
         continue
-    fresh[h(m.group(1))] = [(d8(s.group(1)) - timedelta(days=7)).isoformat(), d8(e.group(1)).isoformat()]
+    fresh[h(m.group(1))] = [(d8(s.group(1)) - timedelta(days=OPEN_BEFORE_DAYS)).isoformat(), d8(e.group(1)).isoformat()]
 
 old = {}
 if os.path.exists(OUT):
