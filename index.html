@@ -817,7 +817,7 @@ async function geo(){const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
  return {ip:"?",loc:"",org:""};}
 const BOTUA=/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|inspection|phantom|python|curl|wget|scrap/i,BOTORG=/google|microsoft|amazon|aws|digitalocean|ovh|hetzner|linode|akamai|cloudflare|oracle|alibaba|tencent|contabo|leaseweb|m247|choopa|vultr|facebook|meta platforms|datacamp|hosting|server|cloud/i;
 function ntfySend(){}
-async function gNotify(){}
+async function gNotify(s){if(!GUEST.g||!["ok","early","expired"].includes(s))return;try{await fetch("https://guest-notify.nodnin.workers.dev/",{method:"POST",keepalive:true,referrerPolicy:"no-referrer",body:JSON.stringify({g:GUEST.g,n:GUEST.n,l:(document.documentElement.lang||"en").slice(0,2)})})}catch(e){}}
 function gateShow(kind){const L=GATE_L[document.documentElement.lang]||GATE_L.en;const msg=kind==="early"?L[3]:kind==="pending"?L[5]:kind==="expired"?L[2]:L[1];
  const d=document.createElement("div");d.id="gate";d.innerHTML=`<div class="gtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b></b><p></p><a class="gtb" href="https://www.airbnb.com/guest/messages" target="_blank" rel="noopener"></a></div>`;
  d.querySelector("b").textContent=L[0]+(GUEST.n?", "+GUEST.n:"");d.querySelector("p").textContent=msg;d.querySelector("a").textContent=L[4];document.documentElement.classList.add("gated");document.documentElement.appendChild(d);}
