@@ -313,7 +313,8 @@ html.bigtxt .wrap.dsk{zoom:1;max-width:1440px}html.bigtxt #pane{zoom:1.12}
     <div class="brand">LUXURY SMART HOME<span class="b2"><i> · </i>M3 SABURTALO</span></div>
     <div class="tr"><button type="button" id="bigt" class="bigt" aria-label="Text size" aria-pressed="false"><span>A</span><span>A</span></button><label class="lang lsw" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span id="lcur">EN</span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="lsel"><option value="ka">ქართული</option><option value="en">English</option><option value="ru">Русский</option><option value="hy">Հայերեն</option><option value="uk">Українська</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="he">עברית</option><option value="ar">العربية</option></select></label></div>
   </div>
-  <div><h1 id="h1">Welcome home</h1><p class="sub" id="sub"></p><div class="tmp" id="tmp" hidden></div><p class="mtn" id="mtn" hidden></p><div class="mnt" id="mnt" hidden></div><div class="ngt" id="ngt" hidden></div></div>
+  <div><h1 id="h1">Welcome home</h1><p class="sub" id="sub"></p><div class="nycd" id="nycd" hidden><b></b><span></span></div><div class="tmp" id="tmp" hidden></div><p class="mtn" id="mtn" hidden></p><div class="mnt" id="mnt" hidden></div><div class="ngt" id="ngt" hidden></div></div>
+  <section class="nav" id="nyc" hidden></section>
   <section class="nav" id="navc" hidden></section>
   <div class="srch"><div class="sbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="sq" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search"><button id="sx" type="button" aria-label="Clear" hidden>✕</button></div><div id="sres" class="sres" hidden></div></div>
   
@@ -585,7 +586,7 @@ function tbNow(){try{const p=new Intl.DateTimeFormat("en-GB",{hour:"numeric",mon
 function secBody(k,d){if(G[k]){const L=G[k];const tb=x=>x==="near"?(()=>{const l=Object.keys(T).find(z=>T[z]===d)||"en";const h=nearHTML(U[l]||U.en);const i=h.indexOf('<div class="ndb">');return h.slice(i,h.lastIndexOf("</details>"));})():x==="rules"?secBody("rules",d)+`<h3>${d.nav.kit}</h3>`+secBody("kit",d):secBody(x,d);return `<div class="htb" role="tablist" style="grid-template-columns:repeat(${L.length},minmax(0,1fr))">${L.map((x,j)=>`<button type="button" class="htab${j?"":" on"}" data-t="${x}" role="tab"><svg viewBox="0 0 24 24" aria-hidden="true" class="ta ta-${x}" style="stroke:${C[x]};color:${C[x]}">${TA[x]||P[x]}</svg><span>${d.nav[x]}</span></button>`).join("")}</div>${L.map((x,j)=>`<div class="hpn" data-t="${x}"${j?" hidden":""}>${tb(x)}</div>`).join("")}`;}if(k==="nav"){const l=Object.keys(T).find(x=>T[x]===d)||"en";const h=navHTML(U[l]||U.en);const i=h.indexOf('<div class="ndb">');return h.slice(i,h.lastIndexOf("</details>"));}if(k==="good"){const l=Object.keys(T).find(x=>T[x]===d)||"en";const u=U[l]||U.en;const st=(d.sec.sos||"").replace(/<div class="big">.*?<\/div>/,"").replace(/<\/?p>/g," ").replace(/<\/?b>/g,"").trim();return `<a class="gkr gks" href="tel:112"><svg viewBox="0 0 24 24" aria-hidden="true">${P.sos}</svg><div><b>${u.sos} · 112</b><span>${st}</span></div></a>`+goodHTML(u);}let b=d.sec[k];if(k==="heat"){const m=tbNow().m;if(m>=5&&m<=9){const p=b.split(/(?=<h3>)/);if(p.length===2)b=p[1]+p[0];}}return b;}
 const TOD={dawn:["255,166,110,.34","244,114,182,.24"],day:["94,234,212,.22","96,165,250,.16"],dusk:["251,140,50,.34","217,70,239,.24"],night:["59,110,246,.30","129,92,246,.24"]};
 function tick(){const h=tbNow().h,u=CUR;if(!u)return;const ph=h>=5&&h<8?"dawn":h>=8&&h<17?"day":h>=17&&h<21?"dusk":"night";const r=document.documentElement.style;r.setProperty("--g1",`rgba(${TOD[ph][0]})`);r.setProperty("--g2",`rgba(${TOD[ph][1]})`);document.documentElement.dataset.tod=ph;
- $("h1").textContent=(h>=5&&h<12?u.gm:h>=12&&h<18?u.ga:u.ge)+(window.GUEST&&GUEST.n?", "+GUEST.n:"");
+ $("h1").textContent=(window.nyHi&&nyHi())||(h>=5&&h<12?u.gm:h>=12&&h<18?u.ga:u.ge)+(window.GUEST&&GUEST.n?", "+GUEST.n:"");
  const nb=$("ngt");if(nb){const on=h>=22||h<9;nb.hidden=!on;if(on)nb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><div><b>${u.nq}</b><span>${u.nqs}</span></div>`;}}
 setInterval(()=>{try{tick()}catch(e){}},5*60e3);
 for(const x of Object.keys(T)){T[x].nav.good=(U[x]||U.en).gk;T[x].sec.good="1";}
@@ -839,6 +840,73 @@ setTimeout(()=>{if(document.documentElement.classList.contains("gk")){document.d
 
 }
 
+</script>
+<style>
+.nycd{margin-top:12px;font-size:13px;color:var(--soft)}
+.nycd[hidden],#nyc[hidden]{display:none}
+.nycd b{display:block;font-size:34px;line-height:1.15;font-weight:800;color:#fac775;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;width:max-content}
+#nyc h2{margin:0;font-size:17px;font-weight:700;color:var(--strong)}
+.nyr{display:flex;gap:12px;align-items:flex-start}
+.nyr svg{width:24px;height:24px;flex:none;margin-top:1px;fill:none;stroke:#fac775;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nyr b{display:block;font-size:15px;font-weight:700}
+.nyr span{display:block;margin-top:2px;font-size:13.5px;line-height:1.45;color:var(--soft)}
+.wrap.dsk>#hero{order:-2}.wrap.dsk>#nyc{order:-1;grid-column:1/-1;margin:16px 0;padding:18px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 24px}.wrap.dsk>#nyc[hidden]{display:none}.wrap.dsk>#nyc h2{grid-column:1/-1}
+.nyfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;overflow:hidden}
+.nyfx i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:nyf linear infinite}
+.wx-rain~#nysnow,.wx-drizzle~#nysnow,.wx-storm~#nysnow,.wx-snow~#nysnow{display:none}
+@keyframes nyf{to{transform:translate(26px,104vh)}}
+@media (prefers-reduced-motion:reduce){.nyfx{display:none}}
+</style>
+<script>
+/* New Year: 31 December to 2 January by Tbilisi time, on and off by itself every year */
+(()=>{
+const L={
+en:["Happy New Year's Eve","Happy New Year","until midnight in Tbilisi","New Year the Georgian way","Mekvle, the first guest","The first person to enter the home in the new year brings it luck. Come back after midnight and it could be you.","2 January, Bedoba","The day of luck: as you spend it, so goes your year. Plan something you love.","Say it in Georgian"],
+ru:["С наступающим","С Новым годом","до полуночи в Тбилиси","Новый год по-грузински","Меквле, первый гость","Кто первым войдёт в дом в новом году, тот принесёт ему удачу. Вернитесь после полуночи, и это можете быть вы.","2 января, Бедоба","День удачи: как его проведёшь, таким будет и год. Запланируйте то, что любите.","Поздравьте по-грузински"],
+ka:["დამდეგ ახალ წელს გილოცავთ","გილოცავთ ახალ წელს","შუაღამემდე თბილისში","ახალი წელი ქართულად","მეკვლე, პირველი სტუმარი","ვინც ახალ წელს სახლში პირველი შევა, მას იღბალი შეაქვს. დაბრუნდით შუაღამის შემდეგ და შეიძლება ეს თქვენ იყოთ.","2 იანვარი, ბედობა","იღბლის დღე: როგორც მას გაატარებთ, ისეთი იქნება მთელი წელი. დაგეგმეთ ის, რაც გიყვართ.",""],
+hy:["Շնորհավոր գալիք Նոր տարի","Շնորհավոր Նոր տարի","մինչև կեսգիշեր Թբիլիսիում","Նոր տարին վրացական ձևով","Մեկվլե՝ առաջին հյուրը","Ով նոր տարում առաջինն է մտնում տուն, հաջողություն է բերում։ Վերադարձեք կեսգիշերից հետո, և դա կարող եք լինել դուք։","Հունվարի 2, Բեդոբա","Հաջողության օրը. ինչպես այն անցկացնեք, այնպիսին կլինի տարին։ Պլանավորեք այն, ինչ սիրում եք։","Շնորհավորեք վրացերեն"],
+uk:["З прийдешнім Новим роком","З Новим роком","до півночі у Тбілісі","Новий рік по-грузинськи","Меквле, перший гість","Хто першим увійде в дім у новому році, той принесе йому удачу. Поверніться після півночі, і це можете бути ви.","2 січня, Бедоба","День удачі: як його проведеш, таким буде й рік. Заплануйте те, що любите.","Привітайте грузинською"],
+fr:["Bon réveillon","Bonne année","avant minuit à Tbilissi","Le Nouvel An à la géorgienne","Mekvle, le premier invité","La première personne à entrer dans la maison en ce début d'année lui porte chance. Rentrez après minuit, et ce sera peut-être vous.","2 janvier, Bedoba","Le jour de la chance : telle journée, telle année. Prévoyez quelque chose que vous aimez.","Dites-le en géorgien"],
+de:["Guten Rutsch","Frohes neues Jahr","bis Mitternacht in Tiflis","Neujahr auf Georgisch","Mekvle, der erste Gast","Wer im neuen Jahr als Erster das Haus betritt, bringt ihm Glück. Kommen Sie nach Mitternacht zurück, vielleicht sind Sie es.","2. Januar, Bedoba","Der Glückstag: Wie Sie ihn verbringen, so wird Ihr Jahr. Planen Sie etwas, das Sie lieben.","Sagen Sie es auf Georgisch"],
+it:["Buona fine d'anno","Buon anno","mancano alla mezzanotte a Tbilisi","Capodanno alla georgiana","Mekvle, il primo ospite","La prima persona che entra in casa nel nuovo anno porta fortuna. Rientrate dopo mezzanotte e potreste essere voi.","2 gennaio, Bedoba","Il giorno della fortuna: come lo passi, così sarà l'anno. Programmate qualcosa che amate.","Ditelo in georgiano"],
+es:["Feliz Nochevieja","Feliz Año Nuevo","faltan para la medianoche en Tiflis","Año Nuevo a la georgiana","Mekvle, el primer invitado","La primera persona que entra en casa en el nuevo año le trae suerte. Vuelva después de medianoche y podría ser usted.","2 de enero, Bedoba","El día de la suerte: como lo pase, así será su año. Planee algo que le encante.","Dígalo en georgiano"],
+tr:["İyi seneler","Mutlu yıllar","Tiflis'te gece yarısına kalan","Gürcü usulü yılbaşı","Mekvle, ilk misafir","Yeni yılda eve ilk giren kişi uğur getirir. Gece yarısından sonra dönün, belki o kişi siz olursunuz.","2 Ocak, Bedoba","Şans günü: nasıl geçirirseniz yılınız da öyle geçer. Sevdiğiniz bir şey planlayın.","Gürcüce kutlayın"],
+he:["ערב שנה חדשה שמח","שנה חדשה טובה","עד חצות בטביליסי","ראש השנה בסגנון גאורגי","מקוולה, האורח הראשון","מי שנכנס ראשון לבית בשנה החדשה מביא לו מזל. חזרו אחרי חצות, ואולי אלה תהיו אתם.","2 בינואר, בדובה","יום המזל: כפי שתבלו אותו, כך תיראה השנה. תכננו משהו שאתם אוהבים.","ברכו בגאורגית"],
+ar:["ليلة رأس سنة سعيدة","سنة جديدة سعيدة","حتى منتصف الليل في تبليسي","رأس السنة على الطريقة الجورجية","ميكفلي، الضيف الأول","أول من يدخل البيت في السنة الجديدة يجلب له الحظ. عودوا بعد منتصف الليل فقد تكونون أنتم.","2 يناير، بيدوبا","يوم الحظ: كما تقضونه تكون سنتكم. خططوا لشيء تحبونه.","قولوها بالجورجية"]};
+const root=document.documentElement,el=i=>document.getElementById(i),two=n=>String(n).padStart(2,"0");
+let shift=0;
+if(!location.hostname.endsWith("github.io")){const p=Date.parse((new URLSearchParams(location.search).get("nyt")||"")+"+04:00");if(p)shift=p-Date.now();}
+const now=()=>new Date(Date.now()+shift+4*36e5); /* Tbilisi is UTC+4 all year; read with getUTC* */
+const phase=()=>{const d=now(),m=d.getUTCMonth(),n=d.getUTCDate();return m===11&&n===31?"eve":m===0&&n<3?"day":"";};
+const words=()=>L[root.lang]||L.en;
+window.nyHi=()=>{const p=phase();return p?words()[p==="eve"?0:1]+(window.GUEST&&GUEST.n?", "+GUEST.n:"")+"!":"";};
+const row=(ic,b,t)=>`<div class="nyr"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><div><b>${b}</b><span>${t}</span></div></div>`;
+function draw(){
+  const p=phase(),w=words(),c=el("nyc");el("nycd").hidden=p!=="eve";c.hidden=!p;
+  if(p)c.innerHTML=`<h2>${w[3]}</h2>`+row('<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M15 12v.01"/>',w[4],w[5])+row('<path d="m12 3 2.2 6.3L21 11.500l-6.800 2.200L12 20l-2.200-6.300L3 11.500l6.800-2.200z"/>',w[6],w[7])+(w[8]?row('<path d="M4 5h16v11H10l-5 4v-4H4z"/>',w[8],'<bdi lang="ka">გილოცავთ ახალ წელს!</bdi><br><bdi>Gilotsavt akhal tsels!</bdi>'):"");
+  let s=el("nysnow");if(p==="day"&&!s){s=document.createElement("div");s.id="nysnow";s.className="nyfx";s.setAttribute("aria-hidden","true");for(let i=0;i<16;i++){const f=document.createElement("i"),z=3+i%3;f.style.cssText=`left:${(i*37+5)%100}%;width:${z}px;height:${z}px;opacity:${.25+i%4*.12};animation-duration:${11+i%5*2}s;animation-delay:-${i*2.3%19}s`;s.appendChild(f)}document.body.appendChild(s)}else if(p!=="day"&&s)s.remove();
+  if(typeof tick==="function")try{tick()}catch(e){}
+}
+function fireworks(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const c=document.createElement("canvas"),x=c.getContext("2d"),k=Math.min(2,devicePixelRatio||1);c.id="nyfw";c.className="nyfx";c.setAttribute("aria-hidden","true");c.width=innerWidth*k;c.height=innerHeight*k;document.body.appendChild(c);
+  let P=[],t0=0,last=0,next=0;
+  const step=t=>{if(!t0)t0=last=t;const f=Math.min(3,(t-last)/16.7),e=t-t0;last=t;
+    if(e<6000&&e>=next){next=e+420;const X=c.width*(.15+Math.random()*.7),Y=c.height*(.1+Math.random()*.4),q=["#fac775","#f4a7c3","#5eead4","#8ec5ff"][Math.random()*4|0];for(let i=0;i<56;i++){const a=i/56*6.283,v=(1+Math.random()*3)*k;P.push([X,Y,Math.cos(a)*v,Math.sin(a)*v,1,q])}}
+    x.clearRect(0,0,c.width,c.height);P=P.filter(p=>p[4]>0);for(const p of P){p[0]+=p[2]*f;p[1]+=p[3]*f;p[3]+=.035*k*f;p[4]-=.012*f;x.globalAlpha=Math.max(0,p[4]);x.fillStyle=p[5];x.beginPath();x.arc(p[0],p[1],2.3*k,0,7);x.fill()}
+    if(e<6000||P.length)requestAnimationFrame(step);else c.remove()};
+  requestAnimationFrame(step);
+}
+let was=null,shown=false;
+function second(){
+  const p=phase();if(p!==was){was=p;draw()}
+  if(p==="eve"){const d=now(),s=86400-(d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds());el("nycd").firstChild.textContent=two(s/3600|0)+":"+two(s%3600/60|0)+":"+two(s%60)}
+  if(p==="day"&&!shown&&!document.hidden&&!root.classList.contains("gated")&&!root.classList.contains("gk")){shown=true;const y=String(now().getUTCFullYear());try{if(localStorage.getItem("m3ny")===y)return;localStorage.setItem("m3ny",y)}catch(e){}fireworks()}
+}
+const label=()=>{el("nycd").lastChild.textContent=words()[2]};
+new MutationObserver(()=>{label();draw()}).observe(root,{attributes:true,attributeFilter:["lang"]});
+label();second();setInterval(second,1000);
+})();
 </script>
 </body>
 </html>
