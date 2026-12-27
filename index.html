@@ -816,15 +816,8 @@ async function geo(){const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(0),ms));
  try{const r=await Promise.race([fetch("https://api.ipify.org?format=json"),tm(3000)]);if(r.ok){const j=await r.json();return {ip:j.ip,loc:"",org:""}}}catch(e){}
  return {ip:"?",loc:"",org:""};}
 const BOTUA=/bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly|inspection|phantom|python|curl|wget|scrap/i,BOTORG=/google|microsoft|amazon|aws|digitalocean|ovh|hetzner|linode|akamai|cloudflare|oracle|alibaba|tencent|contabo|leaseweb|m247|choopa|vultr|facebook|meta platforms|datacamp|hosting|server|cloud/i;
-function ntfySend(t,tg,b){const u="https://api.telegram.org/bot9211985225:AAFubCxxcrxUG7QaPUALMgav5kfy3psUO30/sendMessage",txt=(t+"\n"+String(b)).slice(0,3900);let sent=false;const img=()=>{if(sent)return;sent=true;try{new Image().src=u+"?chat_id=134472770&disable_web_page_preview=1&text="+encodeURIComponent(txt)}catch(e){}};try{fetch(u,{method:"POST",body:new URLSearchParams({chat_id:"134472770",text:txt,disable_web_page_preview:"1"})}).then(r=>{if(r.ok)sent=true;else img()}).catch(img);setTimeout(img,8000)}catch(e){img()}}
-async function gNotify(st){try{const g=await geo();const lang=(document.documentElement.lang||"en").toUpperCase();const src=new URLSearchParams(location.search).get("src")||"link";
- let dv=null;try{dv=JSON.parse(localStorage.getItem("m3dev")||"null")}catch(e){}if(!dv||!dv.id){dv={id:Math.random().toString(36).slice(2,6),n:0,f:Date.now()}}dv.n=(dv.n||0)+1;try{localStorage.setItem("m3dev",JSON.stringify(dv))}catch(e){}
- const fd=new Date(dv.f).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"Asia/Tbilisi"});
- const bot=navigator.webdriver||BOTUA.test(navigator.userAgent)||BOTORG.test(g.org||"");
- const who=GUEST.n||"guest";const T0={ok:"📖 Guide opened — "+who,grace:"📖 Guide opened — "+who+" (new booking, 1h grace)",open:"📖 Guide opened",early:"⏳ Too early — "+who,expired:"⛔ Expired link — "+who,pending:"⏳ Unknown code after 1h — "+who,nocode:"👤 Unknown visitor (no code)",invalid:"👤 Unknown visitor (bad code)"};
- const title=(bot?"🤖 Likely bot · ":"")+(T0[st]||st);
- const body=[GUEST.g?"Code: "+GUEST.g+(GUEST.n?" · "+GUEST.n:""):"","🔁 Visit #"+dv.n+" · device "+dv.id+(dv.n>1?" · first seen "+fd:" · new device"),"🌍 "+(g.loc?g.loc+" · ":"")+g.ip+(g.org?" ("+g.org+")":""),"📱 "+devStr()+" · "+lang+" · via "+src].filter(Boolean).join("\n");
- ntfySend(title,(bot?"robot":(st==="ok"||st==="grace"||st==="open"?"house":"warning")),body);}catch(e){}}
+function ntfySend(){}
+async function gNotify(){}
 function gateShow(kind){const L=GATE_L[document.documentElement.lang]||GATE_L.en;const msg=kind==="early"?L[3]:kind==="pending"?L[5]:kind==="expired"?L[2]:L[1];
  const d=document.createElement("div");d.id="gate";d.innerHTML=`<div class="gtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><b></b><p></p><a class="gtb" href="https://www.airbnb.com/guest/messages" target="_blank" rel="noopener"></a></div>`;
  d.querySelector("b").textContent=L[0]+(GUEST.n?", "+GUEST.n:"");d.querySelector("p").textContent=msg;d.querySelector("a").textContent=L[4];document.documentElement.classList.add("gated");document.documentElement.appendChild(d);}
