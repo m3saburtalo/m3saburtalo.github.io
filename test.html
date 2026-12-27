@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Guide diagnostics</title>
+<style>body{font:15px/1.45 -apple-system,system-ui,sans-serif;margin:16px;background:#111;color:#eee}h1{font-size:18px}
+.r{padding:6px 8px;margin:4px 0;border-radius:6px;background:#222;word-break:break-word}.ok{border-left:4px solid #3c3}.bad{border-left:4px solid #e44}.inf{border-left:4px solid #888}
+small{color:#aaa}</style></head><body>
+<h1>Guide diagnostics</h1><div id="L"></div>
+<script>
+const L=document.getElementById("L");const T0=Date.now();
+function log(cls,msg){const d=document.createElement("div");d.className="r "+cls;d.innerHTML="<small>"+((Date.now()-T0)/1000).toFixed(1)+"s</small> "+msg.replace(/</g,"&lt;");L.appendChild(d);}
+window.addEventListener("error",e=>log("bad","JS error: "+e.message+" @"+(e.filename||"").split("/").pop()+":"+e.lineno));
+window.addEventListener("unhandledrejection",e=>log("bad","Promise error: "+(e.reason&&e.reason.message||e.reason)));
+const tm=ms=>new Promise((_,j)=>setTimeout(()=>j(new Error("timeout "+ms+"ms")),ms));
+const TOPIC="https://ntfy.sh/m3guide-m6q5n78i1ow3";
+(async()=>{
+ log("inf","UA: "+navigator.userAgent);
+ log("inf","host "+location.hostname+" · crypto.subtle: "+!!(window.crypto&&crypto.subtle)+" · SW controller: "+!!(navigator.serviceWorker&&navigator.serviceWorker.controller)+" · webdriver: "+navigator.webdriver);
+ let tk=null;
+ for(const u of ["https://raw.githubusercontent.com/m3saburtalo/m3saburtalo.github.io/main/tokens.json?t="+Date.now(),"./tokens.json?t="+Date.now()]){
+  try{const r=await Promise.race([fetch(u,{cache:"no-store"}),tm(4000)]);log(r.ok?"ok":"bad","tokens "+(u.includes("raw.")?"raw.githubusercontent":"./tokens.json")+": HTTP "+r.status);if(r.ok){tk=await r.json();log("ok","tokens entries: "+Object.keys(tk.t||{}).length);break}}catch(e){log("bad","tokens fetch failed: "+e.message)}}
+ try{const b=new TextEncoder().encode("m3:MYAPTM3");const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].map(x=>x.toString(16).padStart(2,"0")).join("");log(tk&&tk.t&&tk.t[h]?"ok":"bad","host code in tokens: "+!!(tk&&tk.t&&tk.t[h])+(tk&&tk.t&&tk.t[h]?" "+tk.t[h].join(" → "):""));}catch(e){log("bad","sha failed: "+e.message)}
+ try{const r=await Promise.race([fetch("https://get.geojs.io/v1/ip/geo.json"),tm(3500)]);const j=await r.json();log("ok","geojs: "+j.country+", "+j.city+" · "+j.organization_name)}catch(e){log("bad","geojs failed: "+e.message)}
+ try{const r=await Promise.race([fetch("https://api.ipify.org?format=json"),tm(3000)]);const j=await r.json();log("ok","ipify: ok")}catch(e){log("bad","ipify failed: "+e.message)}
+ try{const r=await Promise.race([fetch(TOPIC+"?title="+encodeURIComponent("🧪 Test 1 · POST")+"&tags=test_tube",{method:"POST",body:"diagnostic POST"}),tm(8000)]);log(r.ok?"ok":"bad","ntfy POST: HTTP "+r.status)}catch(e){log("bad","ntfy POST failed: "+e.message)}
+ try{const r=await Promise.race([fetch(TOPIC+"?title="+encodeURIComponent("🧪 Test 2 · keepalive")+"&tags=test_tube",{method:"POST",body:"diagnostic keepalive",keepalive:true}),tm(8000)]);log(r.ok?"ok":"bad","ntfy POST keepalive: HTTP "+r.status)}catch(e){log("bad","ntfy keepalive failed: "+e.message)}
+ await new Promise(res=>{const i=new Image();i.onload=()=>{log("ok","ntfy GET (image): sent");res()};i.onerror=()=>{log("inf","ntfy GET (image): request made (onerror is normal, response is JSON)");res()};i.src=TOPIC+"/publish?title="+encodeURIComponent("🧪 Test 3 · GET")+"&tags=test_tube&message=diagnostic%20GET";setTimeout(res,6000)});
+ log("inf","Now loading the real guide in a frame (15 s)…");
+ const f=document.createElement("iframe");f.style.cssText="width:100%;height:220px;border:1px solid #444;margin-top:8px";f.src="./?g=myaptm3&n=Nodar&src=diag";document.body.appendChild(f);
+ f.addEventListener("load",()=>{try{f.contentWindow.addEventListener("error",e=>log("bad","Guide JS error: "+e.message+" line "+e.lineno))}catch(e){log("bad","frame access: "+e.message)}});
+ setTimeout(()=>{try{const w=f.contentWindow,G=w.GUEST;log(G&&G.st?"ok":"bad","Guide gate status: "+(G?JSON.stringify(G):"GUEST missing")+" · html class: "+w.document.documentElement.className)}catch(e){log("bad","frame read: "+e.message)}log("inf","Done. Expected 3–4 ntfy messages (Test 1/2/3 + Guide opened via diag).")},15000);
+})();
+</script></body></html>
