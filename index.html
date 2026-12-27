@@ -833,7 +833,7 @@ async function gate(){const live=location.hostname.endsWith("github.io"),qs=new 
  if(!g)return done("nocode");
  const e=tk.t[await sha("m3:"+g)],d=tbDate();
  if(e){if(d<e[0])return done("early");if(d>e[1])return done("expired");return done("ok");}
- if(/^HM[A-Z0-9]{8}$/.test(g)&&Date.now()-(st.f||0)<36e5)return done("grace");if(/^HM[A-Z0-9]{8}$/.test(g))return done("pending");
+ if(/^HM[A-Z0-9]{8}$/.test(g)&&Date.now()-(st.f||0)<864e5)return done("grace");if(/^HM[A-Z0-9]{8}$/.test(g))return done("pending");
  return done(/^HM[A-Z0-9]{8}$/.test(g)?"expired":"invalid");}
 gate().catch(()=>{document.documentElement.classList.remove("gk")});
 setTimeout(()=>{if(document.documentElement.classList.contains("gk")){document.documentElement.classList.remove("gk")}},9000);
