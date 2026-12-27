@@ -320,6 +320,7 @@ html.bigtxt .wrap.dsk{zoom:1;max-width:1440px}html.bigtxt #pane{zoom:1.12}
   
   <nav class="tiles" id="tiles" aria-label="Sections"></nav>
   
+  <section class="nav" id="pcc"></section>
   <section class="nav" id="nearc" hidden></section>
   <section class="nav" id="contc"></section>
   
@@ -906,6 +907,101 @@ function second(){
 const label=()=>{el("nycd").lastChild.textContent=words()[2]};
 new MutationObserver(()=>{label();draw()}).observe(root,{attributes:true,attributeFilter:["lang"]});
 label();second();setInterval(second,1000);
+})();
+</script>
+<style>
+#pcc{padding:0;gap:0}
+.wrap.dsk>#hero{order:-2}.wrap.dsk>#lcol{order:-1}.wrap.dsk>#pcc{grid-column:1/-1;margin:0 0 24px}
+.pcb{display:flex;align-items:center;gap:12px;width:100%;padding:14px;background:none;border:0;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.pcb .chip{background:#b4532a;flex:none}
+.pcb .chip svg,.pcd label svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pcb b{display:block;font-size:16px;font-weight:700}
+.pcb span span{display:block;margin-top:2px;font-size:13px;color:var(--soft)}
+.pco{position:fixed;inset:0;z-index:60;background:rgba(6,10,15,.88);overflow:auto;display:flex;padding:14px}
+.pcd{margin:auto;width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pch h2{margin:0;font-size:19px;font-weight:800}
+.pcd label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;border:1.5px dashed #4a6078;border-radius:16px;text-align:center;font-size:16px;font-weight:700;cursor:pointer}
+.pcd label svg{stroke:var(--acc);width:30px;height:30px}
+.pcd label:focus-within{border-color:var(--acc)}
+.pcd label.sm{flex-direction:row;justify-content:center;padding:11px;font-size:14px}.pcd label.sm svg{width:20px;height:20px}
+.pcd input{position:absolute;opacity:0;width:1px;height:1px}
+.pcd img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:6px}
+.pcs,.pca{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.pcs button,.pca button{min-height:46px;border-radius:12px;border:1px solid #4a6078;background:var(--tile);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;padding:6px}
+.pcs button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pca .go{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.pcn{margin:0;font-size:13px;line-height:1.45;color:var(--soft)}
+.pce{margin:0;font-size:14px;color:var(--sostx)}.pce:empty{display:none}
+.pcd [hidden]{display:none}
+</style>
+<script>
+/* Postcard: made on the guest's phone, the photo is never sent anywhere */
+(()=>{
+const SIGN="Luxury Smart Home";
+const L={
+en:["Postcard from Tbilisi","Turn your photo into a postcard","Choose a photo","Another photo","Your photo stays on your phone. We never see it.","Share","Save","This photo could not be opened. Please try another one.","Classic","Night","Georgian","Close"],
+ru:["Открытка из Тбилиси","Сделайте открытку из своего фото","Выберите фото","Другое фото","Фото остаётся на вашем телефоне. Мы его не видим.","Поделиться","Сохранить","Это фото не открылось. Попробуйте другое.","Классика","Ночь","Грузинский","Закрыть"],
+ka:["ღია ბარათი თბილისიდან","აქციეთ თქვენი ფოტო ღია ბარათად","აირჩიეთ ფოტო","სხვა ფოტო","ფოტო თქვენს ტელეფონში რჩება. ჩვენ მას ვერ ვხედავთ.","გაზიარება","შენახვა","ეს ფოტო ვერ გაიხსნა. სცადეთ სხვა.","კლასიკური","ღამე","ქართული","დახურვა"],
+hy:["Բացիկ Թբիլիսիից","Ձեր լուսանկարը դարձրեք բացիկ","Ընտրեք լուսանկար","Այլ լուսանկար","Լուսանկարը մնում է ձեր հեռախոսում։ Մենք այն չենք տեսնում։","Կիսվել","Պահպանել","Լուսանկարը չբացվեց։ Փորձեք մեկ ուրիշը։","Դասական","Գիշեր","Վրացական","Փակել"],
+uk:["Листівка з Тбілісі","Зробіть листівку зі свого фото","Виберіть фото","Інше фото","Фото залишається на вашому телефоні. Ми його не бачимо.","Поділитися","Зберегти","Це фото не відкрилося. Спробуйте інше.","Класика","Ніч","Грузинський","Закрити"],
+fr:["Carte postale de Tbilissi","Transformez votre photo en carte postale","Choisir une photo","Autre photo","Votre photo reste sur votre téléphone. Nous ne la voyons jamais.","Partager","Enregistrer","Impossible d'ouvrir cette photo. Essayez-en une autre.","Classique","Nuit","Géorgien","Fermer"],
+de:["Postkarte aus Tiflis","Machen Sie aus Ihrem Foto eine Postkarte","Foto auswählen","Anderes Foto","Ihr Foto bleibt auf Ihrem Handy. Wir sehen es nie.","Teilen","Speichern","Dieses Foto ließ sich nicht öffnen. Bitte versuchen Sie ein anderes.","Klassisch","Nacht","Georgisch","Schließen"],
+it:["Cartolina da Tbilisi","Trasformate la vostra foto in una cartolina","Scegli una foto","Un'altra foto","La foto resta sul vostro telefono. Noi non la vediamo mai.","Condividi","Salva","Impossibile aprire questa foto. Provatene un'altra.","Classico","Notte","Georgiano","Chiudi"],
+es:["Postal desde Tiflis","Convierta su foto en una postal","Elegir una foto","Otra foto","Su foto se queda en su teléfono. Nosotros nunca la vemos.","Compartir","Guardar","No se pudo abrir esta foto. Pruebe con otra.","Clásico","Noche","Georgiano","Cerrar"],
+tr:["Tiflis'ten kartpostal","Fotoğrafınızı kartpostala dönüştürün","Fotoğraf seçin","Başka fotoğraf","Fotoğrafınız telefonunuzda kalır. Biz görmeyiz.","Paylaş","Kaydet","Bu fotoğraf açılamadı. Lütfen başka bir tane deneyin.","Klasik","Gece","Gürcü","Kapat"],
+he:["גלויה מטביליסי","הפכו את התמונה שלכם לגלויה","בחרו תמונה","תמונה אחרת","התמונה נשארת בטלפון שלכם. אנחנו לא רואים אותה.","שיתוף","שמירה","לא ניתן לפתוח את התמונה. נסו תמונה אחרת.","קלאסי","לילה","גאורגי","סגירה"],
+ar:["بطاقة بريدية من تبليسي","حوّلوا صورتكم إلى بطاقة بريدية","اختاروا صورة","صورة أخرى","تبقى الصورة على هاتفكم. نحن لا نراها أبدًا.","مشاركة","حفظ","تعذّر فتح هذه الصورة. جرّبوا صورة أخرى.","كلاسيكي","ليلي","جورجي","إغلاق"]};
+const S={classic:{bg:"#fffaf0",ink:"#412402",soft:"#85502b",mark:"#b4532a"},night:{bg:"#1d1a4b",ink:"#fff3d6",soft:"#c9c4f2",mark:"#fac775"},georgian:{bg:"#6b1f1a",ink:"#fff1e3",soft:"#f3c9a8",mark:"#fac775"}};
+const root=document.documentElement,w=()=>L[root.lang]||L.en;
+const CAM='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="10" r="1.500"/><path d="m4 18 5.500-5 3.500 3 3-2.500 4 3.500"/></svg>';
+function label(){document.getElementById("pcc").innerHTML=`<button type="button" class="pcb"><span class="chip">${CAM}</span><span><b>${w()[0]}</b><span>${w()[1]}</span></span></button>`;document.querySelector(".pcb").onclick=open;}
+
+const serif='Georgia,"Times New Roman","Noto Serif",serif',sans='Manrope,"Segoe UI",Roboto,sans-serif';
+function fit(x,t,style,size,max){do{x.font=style.replace("$",size);size-=2}while(size>16&&x.measureText(t).width>max)}
+function stamp(x,X,Y,W,H,s){
+  x.save();x.translate(X,Y);x.rotate(.05);x.shadowColor="rgba(60,25,5,.55)";x.shadowBlur=14;x.shadowOffsetY=4;x.fillStyle="#fffdf6";x.fillRect(0,0,W,H);x.shadowColor="transparent";x.fillStyle=s.bg;
+  const dots=(n,f)=>{for(let i=0;i<=n;i++){const[a,b]=f(i/n);x.beginPath();x.arc(a,b,6,0,7);x.fill()}};
+  dots(8,k=>[k*W,0]);dots(8,k=>[k*W,H]);dots(10,k=>[0,k*H]);dots(10,k=>[W,k*H]);
+  x.beginPath();x.rect(15,15,W-30,H-30);x.clip();x.fillStyle="#f6b98f";x.fillRect(0,0,W,H);
+  x.fillStyle="#fff0d2";x.beginPath();x.arc(W*.72,H*.28,W*.1,0,7);x.fill();
+  x.fillStyle="#d0643a";x.beginPath();x.moveTo(0,H*.62);x.lineTo(W*.3,H*.45);x.lineTo(W*.62,H*.6);x.lineTo(W,H*.48);x.lineTo(W,H);x.lineTo(0,H);x.fill();
+  x.fillStyle="#6b1f1a";const c=W/2,b=H*.75;x.fillRect(c-W*.2,b-H*.2,W*.4,H*.2);x.fillRect(c-W*.09,b-H*.36,W*.18,H*.18);
+  x.beginPath();x.moveTo(c-W*.13,b-H*.35);x.lineTo(c,b-H*.54);x.lineTo(c+W*.13,b-H*.35);x.fill();x.fillRect(c-2,b-H*.62,4,H*.1);x.fillRect(c-8,b-H*.59,16,4);
+  x.fillStyle="#fffdf6";x.fillRect(0,b,W,H);x.fillStyle="#6b1f1a";x.textAlign="center";fit(x,"საქართველო",`700 $px ${sans}`,15,W-48);x.fillText("საქართველო",c,H-24);x.restore();
+}
+function band(x,X,Y,W,h,s){const n=Math.round(W/(h*1.5)),k=W/n;for(let i=0;i<n;i++){const c=X+k*(i+.5),m=Y+h/2;x.fillStyle=s.mark;x.beginPath();x.moveTo(c-k/2,m);x.lineTo(c,Y);x.lineTo(c+k/2,m);x.lineTo(c,Y+h);x.fill();x.fillStyle=s.bg;x.beginPath();x.moveTo(c-k/4,m);x.lineTo(c,Y+h/4);x.lineTo(c+k/4,m);x.lineTo(c,Y+h*.75);x.fill()}}
+function paint(img,key){
+  const s=S[key],W=1200,M=44,extra=key==="georgian"?54:0,iw=img.naturalWidth,ih=img.naturalHeight,r=Math.min(1.5,Math.max(.75,iw/ih)),pw=W-2*M,ph=Math.round(pw/r),top=M+extra,H=top+ph+300+extra;
+  const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle=s.bg;x.fillRect(0,0,W,H);
+  if(extra){band(x,M,26,pw,40,s);band(x,M,H-66,pw,40,s)}
+  const k=Math.max(pw/iw,ph/ih),sw=pw/k,sh=ph/k;x.imageSmoothingQuality="high";x.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,M,top,pw,ph);
+  if(key==="night"){x.fillStyle=s.mark;for(let i=0;i<34;i++){x.globalAlpha=.25+i%4*.15;x.beginPath();x.arc((i*211+60)%W,top+ph+14+(i*83)%270,1.6+i%3,0,7);x.fill()}x.globalAlpha=1}
+  const y=top+ph,sW=150,sH=184;stamp(x,W-M-sW-6,y+22,sW,sH,s);
+  x.textAlign="left";x.textBaseline="alphabetic";const max=pw-sW-50;
+  x.fillStyle=s.ink;fit(x,"Greetings from Tbilisi",`italic 700 $px ${serif}`,86,max);x.fillText("Greetings from Tbilisi",M+4,y+104);
+  x.fillStyle=s.mark;x.font=`700 42px ${sans}`;x.fillText("გამარჯობა!",M+6,y+172);
+  const d=new Intl.DateTimeFormat("en",{timeZone:"Asia/Tbilisi",month:"long",year:"numeric"}).format(new Date()),n=(window.GUEST&&GUEST.n)||"";
+  x.font=`700 34px ${sans}`;const sg=x.measureText(SIGN).width;x.fillStyle=s.ink;x.fillText(SIGN,W-M-sg-4,y+262);
+  x.fillStyle=s.soft;const t=n?n+" · "+d:d;fit(x,t,`600 $px ${sans}`,34,pw-sg-50);x.fillText(t,M+6,y+262);
+  return c;
+}
+function open(){
+  const o=document.createElement("div"),back=document.activeElement;let img=null,key="classic",blob=null,url="",run=0;
+  o.className="pco";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",w()[0]);
+  o.innerHTML=`<div class="pcd"><div class="pch"><h2>${w()[0]}</h2><button type="button" class="x" aria-label="${w()[11]}">✕</button></div><img alt="" hidden><div class="pcs" hidden>${Object.keys(S).map((k,i)=>`<button type="button" data-k="${k}" aria-pressed="${!i}">${w()[8+i]}</button>`).join("")}</div><div class="pca" hidden><button type="button" class="go">${w()[5]}</button><button type="button" class="sv">${w()[6]}</button></div><label>${CAM}<span>${w()[2]}</span><input type="file" accept="image/*"></label><p class="pce" aria-live="polite"></p><p class="pcn">${w()[4]}</p></div>`;
+  const q=s=>o.querySelector(s),file=()=>new File([blob],"tbilisi-postcard.jpg",{type:"image/jpeg"});
+  const close=()=>{o.remove();if(url)URL.revokeObjectURL(url);removeEventListener("keydown",esc);if(back)back.focus()},esc=e=>{if(e.key==="Escape")close()};
+  const draw=async()=>{const id=++run;try{await document.fonts.ready}catch(e){}const b=await new Promise(f=>paint(img,key).toBlob(f,"image/jpeg",.92));if(id!==run||!b)return;blob=b;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);const v=q("img");v.src=url;v.alt=w()[0];v.hidden=q(".pcs").hidden=q(".pca").hidden=false;q("label").classList.add("sm");q("label span").textContent=w()[3];
+    let can=false;try{can=!!navigator.canShare&&navigator.canShare({files:[file()]})}catch(e){}q(".go").hidden=!can;q(".sv").classList.toggle("go",!can);};
+  q("input").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);q(".pce").textContent="";img=i;draw()};i.onerror=()=>{URL.revokeObjectURL(u);q(".pce").textContent=w()[7]};i.src=u;};
+  o.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{key=b.dataset.k;o.querySelectorAll("[data-k]").forEach(z=>z.setAttribute("aria-pressed",z===b));draw()});
+  q(".go").onclick=()=>navigator.share({files:[file()]}).catch(()=>{});
+  q(".sv").onclick=()=>{const a=document.createElement("a");a.href=url;a.download="tbilisi-postcard.jpg";a.click()};
+  q(".x").onclick=close;o.onclick=e=>{if(e.target===o)close()};addEventListener("keydown",esc);
+  document.body.appendChild(o);q(".x").focus();
+}
+label();new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["lang"]});
 })();
 </script>
 </body>
