@@ -708,7 +708,7 @@ function renderMnt(){const box=$("mnt");if(!box)return;const now=Date.now(),l=do
  box.hidden=false;box.className="mnt";
  box.innerHTML=(ur.length?`<div class="mxg mxu"><div class="mxh">${A}<b>${u.mo}</b></div>${ur.map(it).join("")}</div>`:"")+(sc.length?`<div class="mxg"><div class="mxh">${W}<b>${u.mx}</b></div>${sc.map(it).join("")}</div>`:"");}
 (async()=>{if(location.hostname.endsWith("github.io")){try{const r=await fetch("notice.json?t="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();MNT=Array.isArray(j)?j:(j&&j.items)||[];}}catch(e){}
- renderMnt();window.__UT={at:{},items:MNT};try{const r=await fetch("https://guest-notify.nodnin.workers.dev/?o=1",{cache:"no-store",referrerPolicy:"no-referrer"});if(r.ok){const j=await r.json(),own=MNT.map(x=>x.type);MNT=MNT.concat((j.items||[]).filter(x=>!own.includes(x.type)));window.__UT={at:j.at||{},items:MNT};}}catch(e){}dispatchEvent(new Event("ut"));}
+ renderMnt();try{const r=await fetch("https://guest-notify.nodnin.workers.dev/?o=1",{cache:"no-store",referrerPolicy:"no-referrer"});if(r.ok){const j=await r.json(),own=MNT.map(x=>x.type);MNT=MNT.concat((j.items||[]).filter(x=>!own.includes(x.type)));}}catch(e){}}
  else{const d=new Date(Date.now()+864e5),p=n=>String(n).padStart(2,"0");const day=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;MNT=window.__MNTDEMO||[];}
  renderMnt();})();
 
@@ -1006,62 +1006,10 @@ label();new MutationObserver(label).observe(root,{attributes:true,attributeFilte
 })();
 </script>
 <style>
-/* Shown only while there is a notice: red, slowly blinking, a tap opens the details */
-#mnt{cursor:pointer;border-radius:14px}
-#mnt:focus-visible{outline:2px solid #ff8a8a;outline-offset:3px}
+/* Outage notice from the host: shown only while there is one, red and slowly blinking */
 #mnt .mxg{--mc:#ff8a8a;background:rgba(255,82,82,.16);border:1.5px solid #ff5252;animation:utp 1.6s ease-in-out infinite}
-#mnt .mxh{position:relative;padding-inline-end:22px}
-#mnt .mxh::after{content:"";position:absolute;inset-inline-end:4px;top:50%;width:8px;height:8px;border:solid var(--mc);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
-[dir=rtl] #mnt .mxh::after{transform:translateY(-50%) rotate(-135deg)}
 @keyframes utp{50%{background:rgba(255,82,82,.42);box-shadow:0 0 0 4px rgba(255,82,82,.28)}}
 @media (prefers-reduced-motion:reduce){#mnt .mxg{animation:none;background:rgba(255,82,82,.28)}}
-.utr{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--tile);border:1px solid var(--line);--uc:#9fb1c1}
-.utr.ok{--uc:#6fd3a5}.utr.soon{--uc:#f4b860;border-color:rgba(244,184,96,.5)}.utr.off{--uc:#ff8a8a;border-color:rgba(255,138,138,.55)}
-.utr>svg{width:26px;height:26px;flex:none;margin-top:1px;fill:none;stroke:var(--uc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.utr>div{flex:1}
-.utr b{display:block;font-size:15.5px;font-weight:700}
-.utr span{display:block;font-size:14px;color:var(--uc)}
-.utr small{display:block;margin-top:3px;font-size:12.5px;color:var(--mute)}
-.utr a{color:var(--acc);display:inline-block;padding:4px 0}
 </style>
-<script>
-/* Water, power and gas: notices for our street, read by the worker */
-(()=>{
-const L={
-en:["Water, power and gas","Planned works and outages on our street","Water","Electricity","Gas","No notices for our street","Outage now","Planned","Could not check right now","Not checked automatically","Official site","Checked","Notices cover the whole street, so our building may not be affected. Sudden outages can appear here late.","Close"],
-ru:["Вода, свет и газ","Работы и отключения на нашей улице","Вода","Электричество","Газ","По нашей улице объявлений нет","Сейчас отключено","Запланировано","Сейчас не удалось проверить","Автоматически не проверяется","Официальный сайт","Проверено","Объявления даются на всю улицу, нашего дома отключение может не коснуться. О внезапных отключениях иногда сообщают с опозданием.","Закрыть"],
-ka:["წყალი, დენი და გაზი","სამუშაოები და გათიშვები ჩვენს ქუჩაზე","წყალი","ელექტროენერგია","გაზი","ჩვენს ქუჩაზე განცხადება არ არის","ახლა გათიშულია","დაგეგმილია","ამჟამად შემოწმება ვერ მოხერხდა","ავტომატურად არ მოწმდება","ოფიციალური საიტი","შემოწმდა","განცხადება მთელ ქუჩას ეხება, ჩვენს სახლს შეიძლება არ შეეხოს. უეცარი გათიშვის შესახებ ინფორმაცია შეიძლება დაგვიანდეს.","დახურვა"],
-hy:["Ջուր, լույս և գազ","Աշխատանքներ և անջատումներ մեր փողոցում","Ջուր","Էլեկտրականություն","Գազ","Մեր փողոցի համար հայտարարություն չկա","Հիմա անջատված է","Պլանավորված է","Այս պահին ստուգել չհաջողվեց","Ավտոմատ չի ստուգվում","Պաշտոնական կայք","Ստուգվել է","Հայտարարությունները վերաբերում են ամբողջ փողոցին, մեր շենքին կարող են չվերաբերել։ Հանկարծակի անջատումների մասին երբեմն ուշ են հայտնում։","Փակել"],
-uk:["Вода, світло і газ","Роботи та відключення на нашій вулиці","Вода","Електрика","Газ","Для нашої вулиці оголошень немає","Зараз відключено","Заплановано","Зараз не вдалося перевірити","Автоматично не перевіряється","Офіційний сайт","Перевірено","Оголошення стосуються всієї вулиці, нашого будинку відключення може не торкнутися. Про раптові відключення іноді повідомляють із запізненням.","Закрити"],
-fr:["Eau, électricité et gaz","Travaux et coupures dans notre rue","Eau","Électricité","Gaz","Aucun avis pour notre rue","Coupure en cours","Prévu","Vérification impossible pour le moment","Non vérifié automatiquement","Site officiel","Vérifié","Les avis concernent toute la rue, notre immeuble n'est pas forcément touché. Les coupures soudaines peuvent apparaître ici avec retard.","Fermer"],
-de:["Wasser, Strom und Gas","Arbeiten und Ausfälle in unserer Straße","Wasser","Strom","Gas","Keine Meldungen für unsere Straße","Zurzeit unterbrochen","Geplant","Prüfung gerade nicht möglich","Wird nicht automatisch geprüft","Offizielle Website","Geprüft","Meldungen gelten für die ganze Straße, unser Haus ist vielleicht nicht betroffen. Plötzliche Ausfälle erscheinen hier manchmal verspätet.","Schließen"],
-it:["Acqua, luce e gas","Lavori e interruzioni nella nostra via","Acqua","Elettricità","Gas","Nessun avviso per la nostra via","Interruzione in corso","Previsto","Verifica non riuscita al momento","Non verificato automaticamente","Sito ufficiale","Verificato","Gli avvisi riguardano tutta la via, il nostro edificio potrebbe non essere interessato. Le interruzioni improvvise possono comparire in ritardo.","Chiudi"],
-es:["Agua, luz y gas","Obras y cortes en nuestra calle","Agua","Electricidad","Gas","No hay avisos para nuestra calle","Corte en curso","Previsto","No se pudo comprobar ahora","No se comprueba automáticamente","Sitio oficial","Comprobado","Los avisos son para toda la calle, puede que no afecten a nuestro edificio. Los cortes repentinos pueden aparecer aquí con retraso.","Cerrar"],
-tr:["Su, elektrik ve gaz","Caddemizdeki çalışmalar ve kesintiler","Su","Elektrik","Gaz","Caddemiz için duyuru yok","Şu anda kesinti var","Planlandı","Şu anda kontrol edilemedi","Otomatik kontrol edilmiyor","Resmî site","Kontrol edildi","Duyurular tüm cadde içindir, binamız etkilenmeyebilir. Ani kesintiler burada geç görünebilir.","Kapat"],
-he:["מים, חשמל וגז","עבודות והפסקות ברחוב שלנו","מים","חשמל","גז","אין הודעות לרחוב שלנו","יש הפסקה כעת","מתוכנן","לא ניתן לבדוק כרגע","לא נבדק אוטומטית","האתר הרשמי","נבדק","ההודעות מתייחסות לכל הרחוב וייתכן שהבניין שלנו לא יושפע. הפסקות פתאומיות עשויות להופיע כאן באיחור.","סגירה"],
-ar:["الماء والكهرباء والغاز","الأعمال والانقطاعات في شارعنا","الماء","الكهرباء","الغاز","لا توجد إعلانات لشارعنا","انقطاع الآن","مخطط له","تعذّر التحقق الآن","لا يتم التحقق تلقائيًا","الموقع الرسمي","تم التحقق","تشمل الإعلانات الشارع كله وقد لا يتأثر مبنانا. قد تظهر الانقطاعات المفاجئة هنا متأخرة.","إغلاق"]};
-const I={water:'<path d="M12 3s6.500 7 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 10 12 3 12 3z"/>',power:'<path d="M13 2 5 13.500h6L10 22l8-11.500h-6z"/>',gas:'<path d="M12 3c1 3.500 5 5.500 5 11a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500.300 1.500 1 2.500 2 3C11.500 9.500 11 6 12 3z"/>'};
-const SITE={water:"https://www.gwp.ge/en/news/nonscheduled-works",power:"https://www.telasi.ge/en/company-news/power-outage",gas:"https://te.ge/en"};
-const root=document.documentElement,w=()=>L[root.lang]||L.en,svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
-const fmt=(a,b,o)=>{const f=new Intl.DateTimeFormat(root.lang||"en",{timeZone:"Asia/Tbilisi",hour:"2-digit",minute:"2-digit",hourCycle:"h23",...o});return b&&f.formatRange?f.formatRange(a,b):b?f.format(a)+" – "+f.format(b):f.format(a)};
-const at=t=>new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(t)?t:t+"+04:00"),D={weekday:"short",day:"numeric",month:"short"};
-function row(k,i){
-  const u=window.__UT||{},t=w(),now=Date.now(),seen=(u.at||{})[k];
-  const x=(u.items||[]).filter(x=>x.type===k||k==="water"&&x.type==="hotwater").map(x=>({a:at(x.from),b:x.to?at(x.to):null})).filter(x=>!isNaN(x.a)&&(x.b?x.b>now:now-x.a<432e5)).sort((p,q)=>p.a-q.a)[0];
-  const fresh=seen&&now-seen<108e5,c=x?(x.a<=now?"off":"soon"):fresh?"ok":"";
-  const s=x?t[x.a<=now?6:7]+" · "+fmt(x.a,x.b,D):fresh?t[5]:t[k==="gas"?9:8];
-  return `<div class="utr ${c}">${svg(k)}<div><b>${t[2+i]}</b><span>${s}</span>${fresh?`<small>${t[11]} ${fmt(new Date(seen))}</small>`:""}<small><a href="${SITE[k]}" target="_blank" rel="noopener noreferrer">${t[10]} ↗</a></small></div></div>`;
-}
-const rows=()=>["water","power","gas"].map(row).join("");
-function open(){
-  const o=document.createElement("div"),back=document.activeElement;
-  o.className="pco";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",w()[0]);
-  o.innerHTML=`<div class="pcd"><div class="pch"><h2>${w()[0]}</h2><button type="button" class="x" aria-label="${w()[13]}">✕</button></div><div class="utl" style="display:flex;flex-direction:column;gap:10px">${rows()}</div><p class="pcn">${w()[12]}</p></div>`;
-  const fill=()=>{o.querySelector(".utl").innerHTML=rows()},close=()=>{o.remove();removeEventListener("keydown",esc);removeEventListener("ut",fill);if(back)back.focus()},esc=e=>{if(e.key==="Escape")close()};
-  o.querySelector(".x").onclick=close;o.onclick=e=>{if(e.target===o)close()};addEventListener("keydown",esc);addEventListener("ut",fill);
-  document.body.appendChild(o);o.querySelector(".x").focus();
-}
-const box=document.getElementById("mnt");box.tabIndex=0;box.setAttribute("role","button");box.onclick=open;box.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
-})();
-</script></body>
+</body>
 </html>
