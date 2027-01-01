@@ -321,7 +321,6 @@ html.bigtxt .wrap.dsk{zoom:1;max-width:1440px}html.bigtxt #pane{zoom:1.12}
   <nav class="tiles" id="tiles" aria-label="Sections"></nav>
   
   <section class="nav" id="pcc"></section>
-  <section class="nav" id="utc"></section>
   <section class="nav" id="nearc" hidden></section>
   <section class="nav" id="contc"></section>
   
@@ -1007,9 +1006,15 @@ label();new MutationObserver(label).observe(root,{attributes:true,attributeFilte
 })();
 </script>
 <style>
-#utc{padding:0;gap:0}
-.wrap.dsk>#utc{grid-column:1/-1;margin:0 0 24px}
-#utc .chip{background:#1f6f8b}
+/* Shown only while there is a notice: red, slowly blinking, a tap opens the details */
+#mnt{cursor:pointer;border-radius:14px}
+#mnt:focus-visible{outline:2px solid #ff8a8a;outline-offset:3px}
+#mnt .mxg{--mc:#ff8a8a;background:rgba(255,82,82,.16);border:1.5px solid #ff5252;animation:utp 1.6s ease-in-out infinite}
+#mnt .mxh{position:relative;padding-inline-end:22px}
+#mnt .mxh::after{content:"";position:absolute;inset-inline-end:4px;top:50%;width:8px;height:8px;border:solid var(--mc);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+[dir=rtl] #mnt .mxh::after{transform:translateY(-50%) rotate(-135deg)}
+@keyframes utp{50%{background:rgba(255,82,82,.42);box-shadow:0 0 0 4px rgba(255,82,82,.28)}}
+@media (prefers-reduced-motion:reduce){#mnt .mxg{animation:none;background:rgba(255,82,82,.28)}}
 .utr{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--tile);border:1px solid var(--line);--uc:#9fb1c1}
 .utr.ok{--uc:#6fd3a5}.utr.soon{--uc:#f4b860;border-color:rgba(244,184,96,.5)}.utr.off{--uc:#ff8a8a;border-color:rgba(255,138,138,.55)}
 .utr>svg{width:26px;height:26px;flex:none;margin-top:1px;fill:none;stroke:var(--uc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1048,7 +1053,6 @@ function row(k,i){
   return `<div class="utr ${c}">${svg(k)}<div><b>${t[2+i]}</b><span>${s}</span>${fresh?`<small>${t[11]} ${fmt(new Date(seen))}</small>`:""}<small><a href="${SITE[k]}" target="_blank" rel="noopener noreferrer">${t[10]} ↗</a></small></div></div>`;
 }
 const rows=()=>["water","power","gas"].map(row).join("");
-function label(){document.getElementById("utc").innerHTML=`<button type="button" class="pcb"><span class="chip">${svg("water")}</span><span><b>${w()[0]}</b><span>${w()[1]}</span></span></button>`;document.querySelector("#utc .pcb").onclick=open;}
 function open(){
   const o=document.createElement("div"),back=document.activeElement;
   o.className="pco";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",w()[0]);
@@ -1057,7 +1061,7 @@ function open(){
   o.querySelector(".x").onclick=close;o.onclick=e=>{if(e.target===o)close()};addEventListener("keydown",esc);addEventListener("ut",fill);
   document.body.appendChild(o);o.querySelector(".x").focus();
 }
-label();new MutationObserver(label).observe(root,{attributes:true,attributeFilter:["lang"]});
+const box=document.getElementById("mnt");box.tabIndex=0;box.setAttribute("role","button");box.onclick=open;box.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
 })();
 </script></body>
 </html>
